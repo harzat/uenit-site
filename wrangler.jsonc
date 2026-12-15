@@ -1,0 +1,26 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "uenit-site",
+  "main": "worker/site.js",
+  "compatibility_date": "2026-11-01",
+  // Domain and secrets to set later.
+  // The site files are served as they are; .assetsignore keeps the Worker code, notes and heavy unused files out.
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/blog", "/announcement"],
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": true },
+  // Contact form e-mails (Cloudflare Email Routing; the destination must be a verified address).
+  "send_email": [{ "name": "MAIL", "destination_address": "uenitniger@gmail.com" }],
+  // Secrets set by the owner: GITHUB_TOKEN, SUPABASE_SERVICE_ROLE_KEY, GITHUB_OAUTH_ID, GITHUB_OAUTH_SECRET.
+  "vars": {
+    "MAIL_FROM": "",
+    "MAIL_TO": "uenitniger@gmail.com",
+    "SUPABASE_URL": "",
+    "GITHUB_REPO": "harzat/uenit-site",
+    "GITHUB_BRANCH": "main",
+    "ALLOWED_ORIGINS": ""
+  }
+}

@@ -1,0 +1,63 @@
+$primary: #12853F;
+$secondary: #F4A300;
+$bg-color: #F4F6F0;
+$tertiary: #797E88;
+$light: #FDF8EA;
+$dark: #051311;
+
+$font-family-base: "Work Sans", sans-serif;
+$headings-font-family: "Josefin Sans", sans-serif;
+
+$body-color: $tertiary;
+$headings-color: $dark;
+$headings-font-weight: 600;
+$display-font-weight: 700;
+
+$enable-responsive-font-sizes: true;
+
+$border-radius: 10px;
+$border-radius-sm: $border-radius;
+$border-radius-lg: $border-radius;
+
+$link-decoration: none;
+$enable-negative-margins: true;
+
+/* ===== ensure navbar stays on top (set BEFORE import) ===== */
+$zindex-sticky: 1050 !default; // overrides Bootstrap default (1020)
+$zindex-fixed: 1060 !default;   // overrides Bootstrap default (1030)
+
+/* (optional but helpful) give the navbar a solid base so overlays don't show through */
+$navbar-light-color: $tertiary;
+$navbar-light-hover-color: $primary;
+$navbar-light-active-color: $primary;
+
+/* keep using the same import path your template already had */
+@import "bootstrap/scss/bootstrap";
+
+/* ===== harden stacking after Bootstrap compiles (no HTML edits) ===== */
+.sticky-top { z-index: $zindex-sticky !important; }
+.fixed-top  { z-index: $zindex-fixed  !important; }
+
+/* Common hero/slider overlays: push them below the navbar */
+.hero::before,
+.hero::after,
+.header::before,
+.header::after,
+.header-hero::before,
+.header-hero::after,
+.carousel::before,
+.carousel::after,
+.header-carousel::before,
+.header-carousel::after {
+  z-index: 0 !important;
+}
+
+/* If your template uses an overlay element class, keep it below too */
+.overlay, .hero-overlay { z-index: 0 !important; }
+
+/* Optional: make navbar opaque so underlying hero never bleeds through */
+.navbar.sticky-top,
+.navbar.fixed-top {
+  background-color: rgba($light, 0.98);
+  backdrop-filter: saturate(160%) blur(6px);
+}

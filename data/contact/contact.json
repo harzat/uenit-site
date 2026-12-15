@@ -1,0 +1,23 @@
+{
+  "intro": "A question, an idea, a problem? Write to us.",
+  "channels": [
+    {
+      "name": "Email",
+      "handle": "uenitniger@gmail.com",
+      "url": "mailto:uenitniger@gmail.com",
+      "icon": "email"
+    },
+    {
+      "name": "WhatsApp",
+      "handle": "+90 536 013 5704",
+      "url": "https://wa.me/905360135704",
+      "icon": "whatsapp"
+    },
+    {
+      "name": "Phone",
+      "handle": "+90 536 013 5704",
+      "url": "tel:+905360135704",
+      "icon": "phone"
+    }
+  ]
+}

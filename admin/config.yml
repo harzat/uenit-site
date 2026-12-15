@@ -1,0 +1,629 @@
+backend:
+  # Sign in with GitHub (worker/oauth.js); repo, base_url and auth_endpoint are set in admin/index.html.
+  name: github
+  repo: harzat/uenit-site
+  branch: main
+
+media_folder: "img/uploads"
+public_folder: "/img/uploads"
+
+collections:
+  # --- Home Page ---
+  - name: "home"
+    label: "Home Page"
+    files:
+      # Home: big banner at the top (each slide has a photo or a video, a title, a short text and up to two buttons)
+      - label: "Home: top banner (slides)"
+        name: "homeHero"
+        file: "data/home/hero.json"
+        format: "json"
+        fields:
+          - label: "Slides (the first one is shown first)"
+            name: "slides"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { name: "title", label: "Title (press Enter for a new line)", widget: "text" }
+              - { name: "tagline", label: "Small line under the title (optional, e.g. the slogan)", widget: "string", required: false }
+              - { name: "text", label: "Short text under the title", widget: "text", required: false }
+              - { name: "image", label: "Photo (wide photo, at least 1600 px wide)", widget: "image", required: false }
+              - { name: "video", label: "Video instead of the photo (MP4, optional; the photo is then shown while it loads)", widget: "file", required: false }
+              - { name: "focus", label: "Which part of the photo to keep visible", widget: "select", options: [{ label: "Top", value: "top" }, { label: "Middle", value: "center" }, { label: "Lower part", value: "lower" }, { label: "Bottom", value: "bottom" }], default: "center" }
+              - { name: "thumb", label: "Small square picture for the selector (optional, the photo is used if empty)", widget: "image", required: false }
+              - { name: "button1Label", label: "Green button: text (optional)", widget: "string", required: false }
+              - { name: "button1Link", label: "Green button: link (e.g. event.html or https://...)", widget: "string", required: false }
+              - { name: "button2Label", label: "Second button: text (optional)", widget: "string", required: false }
+              - { name: "button2Link", label: "Second button: link", widget: "string", required: false }
+
+      # Home: live numbers from the member portal, right under the top banner
+      - label: "Numbers (live from member portal)"
+        name: "homeStats"
+        file: "data/home/stats.json"
+        format: "json"
+        fields:
+          - { name: "show", label: "Show this section on the home page", widget: "boolean", default: true }
+          - { name: "apiUrl", label: "Member portal stats address", widget: "string" }
+          - { name: "title", label: "Section title", widget: "string" }
+          - { name: "welcomeLabel", label: "New country message", widget: "string", required: false }
+          - { name: "membersLabel", label: "Label for active members", widget: "string" }
+          - { name: "countriesLabel", label: "Label for countries", widget: "string" }
+          - { name: "universitiesLabel", label: "Label for universities", widget: "string" }
+          - { name: "countriesTitle", label: "Heading above the country list", widget: "string" }
+          - { name: "memberWord", label: "Word for 1 member (on the map)", widget: "string", required: false }
+          - { name: "membersWord", label: "Word for several members (on the map)", widget: "string", required: false }
+          - { name: "resetLabel", label: "Button to centre the map on Africa", widget: "string", required: false }
+          - { name: "pinLabel", label: "City name on the map", widget: "string", required: false }
+          - { name: "pinTooltip", label: "Short note shown on the city marker", widget: "string", required: false }
+          - { name: "footnote", label: "Small line under the countries", widget: "string" }
+          - { name: "linkText", label: "Link text", widget: "string" }
+          - { name: "linkUrl", label: "Link address", widget: "string", required: false }
+
+      # Home: the activity cards under the numbers
+      - label: "Home: activity cards"
+        name: "homeServices"
+        file: "data/home/services.json"
+        format: "json"
+        fields:
+          - { name: "title", label: "Section title", widget: "string" }
+          - label: "Cards (4 with photos look best)"
+            name: "cards"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { name: "title", label: "Card text", widget: "string" }
+              - { name: "text", label: "One short line (date, place, fact)", widget: "string", required: false }
+              - { name: "photo", label: "Photo (rises when the mouse is over the card)", widget: "image", required: false }
+              - { name: "symbol", label: "African symbol on the card", widget: "select", required: false, options: [{ label: "African Union Sun (AU): together in UENIT", value: "african-sun" }, { label: "Sema-tawy (Egypt): union of the Two Lands", value: "sema-tawy" }, { label: "Maasai collar (Kenya, Tanzania): dance and celebration", value: "maasai" }, { label: "Nea onnim no sua a, ohu (Adinkra, Ghana): knowledge and lifelong learning", value: "nea-onnim" }, { label: "Akoma ntoso, linked hearts (Adinkra, Ghana): unity", value: "akoma-ntoso" }, { label: "Sankofa, the bird (Adinkra, Ghana): go back to your roots", value: "sankofa" }, { label: "Bogolan, mud cloth (Mali): important moments", value: "bogolan" }, { label: "Mate masie (Adinkra, Ghana): what I hear, I keep", value: "mate-masie" }, { label: "Agadez cross (Tuareg, Niger): go to the four corners of the world", value: "agadez" }, { label: "Yaz (Amazigh, North Africa): the free man", value: "yaz" }] }
+              - { name: "icon", label: "Icon", widget: "select", options: ["student", "document", "card", "member", "compass", "music", "chat", "briefcase", "book", "star", "people", "globe", "moon", "mic", "film", "building", "check", "trophy", "calendar", "heart"], default: "star" }
+              - { name: "link", label: "Link when clicked (e.g. event.html)", widget: "string", required: false }
+
+      - label: "Sponsors & Partners"
+        name: "homePartners"
+        file: "data/home/partners.json"
+        format: "json"
+        fields:
+          - label: "Sponsors & Partners List"
+            name: "items"
+            widget: "list"
+            fields:
+              - { name: "id",       label: "ID",      widget: "string" }
+              - { name: "name",     label: "Name",    widget: "string" }
+              - { name: "role",     label: "Role",    widget: "string", required: false }
+              - { name: "logo",     label: "Logo",    widget: "image" }
+              - { name: "url",      label: "URL",     widget: "string", required: false }
+              - { name: "city",     label: "City",    widget: "string", required: false }
+              - { name: "country",  label: "Country", widget: "string", required: false }
+              - { name: "priority", label: "Priority", widget: "number", value_type: "int", required: false }
+         
+      # FILE 3: home-gallery.json (the 3 photos highlighted in the home page gallery)
+      - label: "Home Gallery (3 photos shown on the home page)"
+        name: "homeGallery"
+        file: "data/home/home-gallery.json"
+        format: "json"
+        fields:
+          - label: "Photos (3 maximum)"
+            name: "photos"
+            widget: "list"
+            max: 3
+            summary: "{{fields.title}}"
+            fields:
+              - { name: "src",   label: "Photo", widget: "image" }
+              - { name: "title", label: "Text on the photo (for example the event name)", widget: "string", required: false }
+              - { name: "album", label: "Album opened when the visitor clicks (optional)", widget: "relation", collection: "gallery", file: "galleryData", search_fields: ["events.*.title"], display_fields: ["events.*.title"], value_field: "events.*.id", required: false }
+
+      # FILE: join.json (the "Join UENIT" page)
+      - label: "Join page"
+        name: "joinPage"
+        file: "data/join/join.json"
+        format: "json"
+        fields:
+          - { name: "title",    label: "Page title", widget: "string" }
+          - { name: "intro",    label: "Line under the title", widget: "string" }
+          - label: "Steps"
+            name: "steps"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { name: "title", label: "Step title", widget: "string" }
+              - { name: "text",  label: "What to do", widget: "text" }
+              - { name: "icon",  label: "Icon", widget: "select", options: ["student", "document", "card", "member", "compass", "music", "chat", "briefcase", "book", "star", "people", "globe", "moon", "mic", "film", "building", "check", "trophy", "calendar", "heart"], default: "check" }
+          - { name: "fee",      label: "Membership fee (e.g. 250 TL; the box stays hidden while empty)", widget: "string", required: false }
+          - { name: "feeNote",  label: "Small line next to the fee", widget: "string", required: false }
+          - { name: "iban",     label: "IBAN for the payment (optional)", widget: "string", required: false }
+          - { name: "cardNote", label: "Line about the member card", widget: "string", required: false }
+          - { name: "applyUrl", label: "Link of the Apply now button", widget: "string" }
+
+      # FILE: faq.json (questions under "What's new" on the home page)
+      - label: "Home questions and answers"
+        name: "homeFaq"
+        file: "data/home/faq.json"
+        format: "json"
+        fields:
+          - { name: "title", label: "Title of the section", widget: "string" }
+          - label: "Questions"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.q}}"
+            fields:
+              - { name: "q", label: "Question", widget: "string" }
+              - { name: "a", label: "Answer", widget: "text" }
+
+      # FILE: member-of-month.json (hidden when empty, and 45 days after the 1st of the month)
+      - label: "Member of the month"
+        name: "homeMotm"
+        file: "data/home/member-of-month.json"
+        format: "json"
+        fields:
+          - { name: "month",    label: "Month (it disappears by itself about 6 weeks after the 1st of this month)", widget: "datetime", format: "YYYY-MM", date_format: "MMMM YYYY", time_format: false, required: false }
+          - { name: "name",     label: "Full name", widget: "string", required: false }
+          - { name: "country",  label: "Country", widget: "string", required: false }
+          - { name: "study",    label: "Department and university", widget: "string", required: false }
+          - { name: "photo",    label: "Photo (portrait, with the member's agreement)", widget: "image", required: false }
+          - { name: "photoAlt", label: "Describe the photo in a few words (for blind visitors)", widget: "string", required: false }
+          - { name: "text",     label: "Why this member (2 or 3 sentences, facts)", widget: "text", required: false }
+          - { name: "linkLabel", label: "Link text (optional, e.g. See the portfolio)", widget: "string", required: false }
+          - { name: "linkUrl",   label: "Link URL (optional)", widget: "string", required: false }
+
+      # FILE 4: president.json (the president's word on the home page; hidden while the message is empty)
+      - label: "President's Word"
+        name: "homePresident"
+        file: "data/home/president.json"
+        format: "json"
+        fields:
+          - { name: "name",      label: "Name",    widget: "string" }
+          - { name: "role",      label: "Role (e.g. President (2025/2026))", widget: "string" }
+          - { name: "photo",     label: "Photo",   widget: "image" }
+          - { name: "message",   label: "Message (2 or 3 sentences, written by the president)", widget: "text", required: false }
+          - { name: "sidePhoto",    label: "Big photo on the left of the message (optional, landscape)", widget: "image", required: false }
+          - { name: "sidePhotoAlt", label: "Describe that photo in a few words (for blind visitors)", widget: "string", required: false }
+          - { name: "linkLabel", label: "Link text", widget: "string", required: false }
+          - { name: "linkUrl",   label: "Link URL",  widget: "string", required: false }
+
+      # FILE: page-symbols.json (the Adinkra symbol under the title of some pages)
+      - label: "Symbols under page titles"
+        name: "pageSymbols"
+        file: "data/home/page-symbols.json"
+        format: "json"
+        fields:
+          - label: "Pages"
+            name: "pages"
+            widget: "list"
+            summary: "{{fields.page}}: {{fields.symbol}}"
+            fields:
+              - { name: "page", label: "Page (file name without .html, e.g. about)", widget: "string" }
+              - { name: "symbol", label: "Symbol", widget: "select", options: [{ label: "Funtunfunefu Denkyemfunefu (Ghana)", value: "funtunfunefu" }, { label: "Adinkrahene (Ghana)", value: "adinkrahene" }, { label: "Nkonsonkonson (Ghana)", value: "nkonsonkonson" }, { label: "Sankofa (Ghana)", value: "sankofa-heart" }, { label: "Mmara krado (Ghana)", value: "mmara-krado" }, { label: "Nyansapo (Ghana)", value: "nyansapo" }, { label: "Akoben (Ghana)", value: "akoben" }, { label: "Maasai collar (Kenya, Tanzania)", value: "maasai" }, { label: "Sema-tawy (Egypt)", value: "sema-tawy" }, { label: "Mate masie (Ghana)", value: "mate-masie" }, { label: "Nea onnim (Ghana)", value: "nea-onnim" }, { label: "Sankofa bird (Ghana)", value: "sankofa" }] }
+              - { name: "meaning", label: "What it means (one short line)", widget: "string" }
+
+      # FILE: elections.json (the switch for the elections site: menu link and home banner)
+      - label: "Elections (switch)"
+        name: "homeElections"
+        file: "data/home/elections.json"
+        format: "json"
+        fields:
+          - { name: "open",   label: "Elections open (show on the site)", widget: "boolean", default: true }
+          - { name: "label",  label: "Menu link text", widget: "string" }
+          - { name: "url",    label: "Elections site address", widget: "string" }
+          - { name: "title",  label: "Banner title", widget: "string" }
+          - { name: "text",   label: "Banner text", widget: "text" }
+          - { name: "button", label: "Button text", widget: "string" }
+
+  # --- About Page (Achievements + Numbers) ---
+  - name: "about"
+    label: "About Page"
+    files:
+      - label: "About page: texts, values and activities"
+        name: "aboutPage"
+        file: "data/about/about.json"
+        format: "json"
+        fields:
+          - { name: "title", label: "Big title at the top", widget: "string" }
+          - { name: "intro", label: "Sentence under the big title", widget: "text" }
+          - { name: "photo", label: "Photo at the top", widget: "image" }
+          - label: "Presentation text (one box per paragraph)"
+            name: "story"
+            widget: "list"
+            field: { name: "text", label: "Paragraph", widget: "text" }
+          - { name: "quote", label: "Quote (without quotation marks)", widget: "string", required: false }
+          - { name: "valuesTitle", label: "Title: values", widget: "string" }
+          - label: "Values"
+            name: "values"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { name: "title", label: "Value", widget: "string" }
+              - { name: "text", label: "Short explanation (2 or 3 sentences)", widget: "text", required: false }
+              - { name: "photo", label: "Photo (the value is written on it)", widget: "image", required: false }
+              - { name: "icon", label: "Icon", widget: "select", options: ["student", "document", "card", "member", "compass", "music", "chat", "briefcase", "book", "star", "people", "globe", "moon", "mic", "film", "building", "check", "trophy", "calendar", "heart"], default: "star" }
+          - { name: "journeyTitle", label: "Title: our journey", widget: "string" }
+          - label: "Activities (timeline by year under 'Our journey')"
+            name: "activities"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { name: "label", label: "When it started (e.g. Since May 2024). The year and month place the activity in the timeline; without a year it goes under the words you write, e.g. Every year", widget: "string", required: false }
+              - { name: "title", label: "Activity name", widget: "string" }
+              - { name: "subtitle", label: "Short line under the name (optional)", widget: "string", required: false }
+              - { name: "photo", label: "Photo (optional; without photo the icon is shown)", widget: "image", required: false }
+              - { name: "icon", label: "Icon (used when there is no photo)", widget: "select", options: ["student", "document", "card", "member", "compass", "music", "chat", "briefcase", "book", "star", "people", "globe", "moon", "mic", "film", "building", "check", "trophy", "calendar", "heart"], default: "star", required: false }
+              - { name: "size", label: "Card size", widget: "select", options: [{ label: "Normal", value: "normal" }, { label: "Wide", value: "wide" }, { label: "Tall", value: "tall" }, { label: "Big (wide and tall)", value: "big" }], default: "normal" }
+
+      - label: "President Timeline"
+        name: "aboutChronology"
+        file: "data/about/chronology.json"
+        format: "json"
+        fields:
+          - { name: "title", label: "Section title", widget: "string" }
+          - label: "Presidents (oldest first)"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.period}} - {{fields.name}}"
+            fields:
+              - { name: "period", label: "Term (e.g. 2024 - 2025)", widget: "string" }
+              - { name: "name", label: "Name", widget: "string" }
+              - { name: "title", label: "Line under the name (e.g. 1st President · 2023/2024)", widget: "string" }
+              - { name: "bio", label: "Biography (shown under the Read the biography button)", widget: "text", required: false }
+              - { name: "country", label: "Country (name)", widget: "string", required: false }
+              - { name: "countryCode", label: "Country code for the flag (2 letters, e.g. ci, td)", widget: "string", required: false }
+              - { name: "photo", label: "Photo (square, optional)", widget: "image", required: false }
+              - { name: "current", label: "Still in office", widget: "boolean", default: false, required: false }
+
+      - label: "Achievements"
+        name: "aboutAchievements"
+        file: "data/achievements/achievements.json"
+        format: "json"
+        fields:
+          - label: "Achievements"
+            name: "items"
+            widget: "list"
+            fields:
+              - { name: "id",        label: "ID",        widget: "string" }
+              - { name: "icon",      label: "Icon (Font Awesome class, e.g. fa-users)", widget: "string" }
+              - { name: "title",     label: "Title",     widget: "string" }
+              - { name: "month",     label: "Month (lowercase, e.g. april)", widget: "string", required: false }
+              - { name: "yearLabel", label: "Year", widget: "string", hint: "e.g. 2025" }
+              - { name: "description", label: "Description", widget: "text" }
+
+  - name: "publications"
+    label: "Publications (events & announcements)"
+    files:
+      - label: "Publications"
+        name: "publicationsData"
+        file: "data/publications/publications.json"
+        format: "json"
+        fields:
+          - label: "Publications"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.type}} | {{fields.title}}"
+            fields:
+              - name: "type"
+                label: "Type"
+                widget: "select"
+                default: "announcement"
+                options:
+                  - { label: "Event (Events page, and the home page until the day)", value: "event" }
+                  - { label: "Announcement (Announcements page, and the home page for 30 days)", value: "announcement" }
+                  - { label: "Both (one publication on both pages)", value: "both" }
+              - { name: "id",          label: "ID (short, no spaces, e.g. election-2026)", widget: "string" }
+              - { name: "title",       label: "Title",        widget: "string" }
+              - { name: "publishedAt", label: "Published at", widget: "datetime" }
+              - { name: "summary",     label: "Short text (one or two sentences)", widget: "text" }
+              - { name: "body",        label: "Full text (announcements)", widget: "markdown", required: false }
+              - { name: "showUntil",   label: "Announcement: show until (optional; empty = 30 days after publishing; Both = until the event day)", widget: "datetime", required: false }
+              - name: "images"
+                label: "Images (the first one is the cover)"
+                widget: "list"
+                required: false
+                field: { name: "image", label: "Image", widget: "image" }
+              - { name: "startDate",   label: "Event date and start time (Event or Both)", widget: "datetime", required: false }
+              - { name: "endDate",     label: "Event end (optional)", widget: "datetime", required: false }
+              - { name: "timeText",    label: "Time as shown (e.g. 14:00–18:00)", widget: "string", required: false }
+              - { name: "location",    label: "Place", widget: "string", required: false }
+              - { name: "ctaText",     label: "Button text (optional, e.g. Register)", widget: "string", required: false }
+              - { name: "ctaUrl",      label: "Button link (optional)", widget: "string", required: false }
+              - name: "tags"
+                label: "Tags"
+                widget: "list"
+                required: false
+                field: { name: "tag", label: "Tag", widget: "string" }
+
+  # --- Blogs ---
+  - name: "blogs"
+    label: "Articles"
+    files:
+      - label: "Articles"
+        name: "blogsData"
+        file: "data/blogs/blogs.json"
+        format: "json"
+        fields:
+          - label: "Posts"
+            name: "posts"
+            widget: "list"
+            fields:
+              - { name: "id",             label: "ID (short, no spaces, used in the link)", widget: "string" }
+              - { name: "title",          label: "Title",          widget: "string" }
+              - { name: "published",      label: "Show on the site", widget: "boolean", default: true }
+              - { name: "lang",           label: "Language of the text", widget: "select", options: [{ label: "English", value: "en" }, { label: "Turkish", value: "tr" }, { label: "French", value: "fr" }], default: "en" }
+              - { name: "image",          label: "Cover Image",    widget: "image",  required: false }
+              - { name: "author",         label: "Published by (shown at the top)", widget: "string" }
+              - { name: "signedBy",       label: "Text signed by (shown at the end of the text, optional)", widget: "string", required: false }
+              - { name: "authorAvatar",   label: "Photo or logo of the publisher",  widget: "image",  required: false }
+              - { name: "category",       label: "Category (required)", widget: "select", options: ["Speeches", "Guides", "News", "Event recaps", "Culture", "Community", "Education", "Career", "Student life", "Interviews", "Opinions", "Reports"], required: true }
+              - { name: "publishedAt",    label: "Published At",   widget: "datetime" }
+              - { name: "readingMinutes", label: "Reading Minutes",widget: "number", value_type: "int" }
+              - { name: "excerpt",        label: "Excerpt",        widget: "text" }
+              - { name: "body",           label: "Body",           widget: "markdown" }
+  
+  # --- Portfolios (members who want to show their skills; only people who agreed; no phone or e-mail) ---
+  - name: "portfolios"
+    label: "Portfolios"
+    files:
+      - label: "Portfolios"
+        name: "portfoliosData"
+        file: "data/portfolios/portfolios.json"
+        format: "json"
+        fields:
+          - { name: "intro", label: "Sentence under the page title", widget: "string", required: false }
+          - label: "Members"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.name}} | {{fields.field}}"
+            fields:
+              - { name: "consent",  label: "Approved: tick to show this card on the site (new requests from the form arrive unticked)", widget: "boolean", default: false }
+              - { name: "name",     label: "Full name", widget: "string" }
+              - { name: "photo",    label: "Photo (optional)", widget: "image", required: false }
+              - { name: "field",    label: "Field (e.g. Engineering, Design, Law; used for the filter buttons)", widget: "string", required: false }
+              - { name: "headline", label: "One line about them (e.g. Civil engineering student at Anadolu)", widget: "string", required: false }
+              - { name: "about",    label: "Short presentation (60 words at most)", widget: "text", required: false, pattern: ['^\s*(\S+\s+){0,59}\S*\s*$', "Too long: 60 words at most."] }
+              - label: "Skills (one per line, 6 at most look best)"
+                name: "skills"
+                widget: "list"
+                required: false
+                field: { name: "skill", label: "Skill", widget: "string" }
+              - { name: "cv",       label: "CV (PDF, optional)", widget: "file", required: false }
+              - { name: "website",  label: "Website or online portfolio link (optional)", widget: "string", required: false }
+              - { name: "linkedin", label: "LinkedIn link (optional)", widget: "string", required: false }
+              - { name: "instagram", label: "Instagram link (optional)", widget: "string", required: false }
+
+  # --- Alumni (only people who agreed to be listed; no phone or e-mail) ---
+  - name: "alumni"
+    label: "Alumni"
+    files:
+      - label: "Alumni"
+        name: "alumniData"
+        file: "data/alumni/alumni.json"
+        format: "json"
+        fields:
+          - label: "Alumni"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.name}} | {{fields.field}}"
+            fields:
+              - { name: "name",       label: "Full name", widget: "string" }
+              - { name: "firstName",  label: "First name(s)", widget: "string", required: false }
+              - { name: "surname",    label: "Surname (family name)", widget: "string", required: false }
+              - { name: "field",      label: "Field (e.g. Economics, Engineering)", widget: "string" }
+              - { name: "degree",     label: "Degree (e.g. Master's)", widget: "string", required: false }
+              - { name: "university", label: "University", widget: "string", required: false }
+              - { name: "year",       label: "Graduation year (optional)", widget: "string", required: false }
+              - { name: "country",    label: "Country (optional)", widget: "string", required: false }
+              - { name: "countryCode", label: "Country code for the flag (2 letters, e.g. ci, gh). Form requests fill it from the card ID", widget: "string", required: false }
+              - { name: "now",        label: "Now (job or city, optional)", widget: "string", required: false }
+              - { name: "helpWith",   label: "Can help with (optional, short, e.g. Master's applications, internships)", widget: "string", required: false }
+              - { name: "linkedin",   label: "LinkedIn link (optional)", widget: "string", required: false }
+              - { name: "photo",      label: "Photo (optional)", widget: "image", required: false }
+              - { name: "consent",    label: "Approved: tick to show this person on the site (new requests from the form arrive unticked)", widget: "boolean", default: false }
+
+  - name: "services"
+    label: "Services"
+    files:
+      - label: "Services"
+        name: "servicesData"
+        file: "data/services/services.json"
+        format: "json"
+        fields:
+          - { name: "intro", label: "Intro", widget: "text" }
+          - label: "Categories"
+            name: "categories"
+            widget: "list"
+            field: { name: "category", label: "Category", widget: "string" }
+          - label: "Services"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.name}} | {{fields.category}}"
+            fields:
+              - { name: "approved", label: "Approved (show on the site)", widget: "boolean", default: false }
+              - { name: "name", label: "Name", widget: "string" }
+              - name: "category"
+                label: "Category"
+                widget: "select"
+                options: ["Braids and hair", "Barber", "Makeup and nails", "Fashion and tailoring", "Photo and video", "Design", "Music and DJ", "Event planning", "African food", "Cakes and pastries", "African products", "Tutoring and lessons", "Translation", "Jobs and CV", "Paperwork help", "IT and phone repair", "Moving and transport", "Cleaning", "Other"]
+              - { name: "description", label: "Description", widget: "text" }
+              - name: "contactType"
+                label: "Contact by"
+                widget: "select"
+                options:
+                  - { label: "WhatsApp", value: "whatsapp" }
+                  - { label: "Instagram", value: "instagram" }
+                  - { label: "E-mail", value: "email" }
+                  - { label: "Website", value: "link" }
+              - { name: "contact", label: "Contact", widget: "string" }
+              - { name: "photo", label: "Photo (optional)", widget: "image", required: false, media_folder: "/img/services", public_folder: "/img/services" }
+
+  # --- Resources ---
+  - name: "resources"
+    label: "Resources"
+    files:
+      - label: "Resources"
+        name: "resourcesData"
+        file: "data/resources/resources.json"
+        format: "json"
+        fields:
+          - label: "Resources"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.category}} | {{fields.title}}"
+            fields:
+              - { name: "category",    label: "Category (e.g. UENIT, Residence permit, Scholarships)", widget: "string" }
+              - { name: "title",       label: "Title", widget: "string" }
+              - { name: "description", label: "One sentence", widget: "string", required: false }
+              - { name: "url",         label: "Link (or leave empty and upload a file)", widget: "string", required: false }
+              - { name: "file",        label: "File (PDF, optional)", widget: "file", required: false }
+              - { name: "icon",        label: "Icon", widget: "select", options: ["student", "document", "card", "member", "compass", "music", "chat", "briefcase", "book", "star", "people", "globe", "moon", "mic", "film", "building", "check", "trophy", "calendar", "heart"], default: "book", required: false }
+
+  # --- Contact page ---
+  - name: "contact"
+    label: "Contact page"
+    files:
+      - label: "Contact page: text and ways to reach us"
+        name: "contactPage"
+        file: "data/contact/contact.json"
+        format: "json"
+        fields:
+          - { name: "intro", label: "Sentence under the title", widget: "string" }
+          - label: "Ways to reach us (email, social networks...)"
+            name: "channels"
+            widget: "list"
+            summary: "{{fields.name}} | {{fields.handle}}"
+            fields:
+              - { name: "name", label: "Name shown (e.g. WhatsApp)", widget: "string" }
+              - { name: "handle", label: "Account or address shown (e.g. uenitniger@gmail.com)", widget: "string", required: false }
+              - { name: "url", label: "Link (for an email write mailto:uenitniger@gmail.com)", widget: "string" }
+              - { name: "icon", label: "Icon", widget: "select", options: ["email", "instagram", "facebook", "linkedin", "tiktok", "youtube", "whatsapp", "phone", "link"], default: "link" }
+
+  # --- Gallery events ---
+  - name: "gallery"
+    label: "Gallery Events"
+    files:
+      - label: "Gallery Data"
+        name: "galleryData"
+        file: "data/gallery/gallery.json"
+        format: "json"
+        fields:
+          - label: "Events"
+            name: "events"
+            widget: "list"
+            fields:
+              - { name: "id",          label: "ID",          widget: "string" }
+              - { name: "title",       label: "Title",       widget: "string" }
+              - { name: "date",        label: "Date",        widget: "datetime" }
+              - { name: "location",    label: "Location",    widget: "string", required: false }
+              - { name: "description", label: "Description", widget: "text",   required: false }
+              - { name: "albumLink",   label: "Album Link",  widget: "string", required: false }
+              - { name: "cover",       label: "Cover photo (optional, the first photo is used if empty)", widget: "image", required: false }
+              - name: "images"
+                label: "Images"
+                widget: "list"
+                fields:
+                  - { name: "src",     label: "Image",   widget: "image" }
+                  - { name: "thumb",   label: "Small version (optional, filled by the site team)", widget: "image", required: false }
+                  - { name: "alt",     label: "Alt Text",widget: "string", required: false }
+                  - { name: "caption", label: "Caption", widget: "string", required: false }
+
+  # --- Teams / Governance ---
+  - name: "teams"
+    label: "Team"
+    files:
+      - label: "Executive Board"
+        name: "executiveBoard"
+        file: "data/team/executive-board.json"
+        format: "json"
+        fields:
+          - { name: "title", label: "Title", widget: "string" }
+          - { name: "term",  label: "Term (e.g. 2025–2026, optional)", widget: "string", required: false }
+          - label: "Members (shown in this order inside each row)"
+            name: "members"
+            widget: "list"
+            summary: "{{fields.role}} | {{fields.name}}"
+            fields:
+              - { name: "name",      label: "Full name", widget: "string" }
+              - { name: "role",      label: "Role", widget: "string" }
+              - { name: "country",   label: "Country (optional)", widget: "string", required: false }
+              - { name: "level",     label: "Row in the pyramid (1 = top, optional)", widget: "number", value_type: "int", required: false }
+              - { name: "small",     label: "Slightly smaller card (deputy next to the main post)", widget: "boolean", required: false, default: false }
+              - { name: "photo",     label: "Photo (portrait, optional)", widget: "image", required: false }
+              - { name: "instagram", label: "Instagram link (optional)", widget: "string", required: false }
+              - { name: "linkedin",  label: "LinkedIn link (optional)", widget: "string", required: false }
+      - label: "Council of Elders"
+        name: "councilElders"
+        file: "data/team/council-elders.json"
+        format: "json"
+        fields:
+          - { name: "title", label: "Title", widget: "string" }
+          - { name: "term",  label: "Term (e.g. 2025–2026, optional)", widget: "string", required: false }
+          - label: "Members (shown in this order inside each row)"
+            name: "members"
+            widget: "list"
+            summary: "{{fields.role}} | {{fields.name}}"
+            fields:
+              - { name: "name",      label: "Full name", widget: "string" }
+              - { name: "role",      label: "Role", widget: "string" }
+              - { name: "country",   label: "Country (optional)", widget: "string", required: false }
+              - { name: "level",     label: "Row in the pyramid (1 = top, optional)", widget: "number", value_type: "int", required: false }
+              - { name: "small",     label: "Slightly smaller card (deputy next to the main post)", widget: "boolean", required: false, default: false }
+              - { name: "photo",     label: "Photo (portrait, optional)", widget: "image", required: false }
+              - { name: "instagram", label: "Instagram link (optional)", widget: "string", required: false }
+              - { name: "linkedin",  label: "LinkedIn link (optional)", widget: "string", required: false }
+      - label: "Council of Delegates"
+        name: "councilDelegates"
+        file: "data/team/council-delegates.json"
+        format: "json"
+        fields:
+          - { name: "title", label: "Title", widget: "string" }
+          - { name: "term",  label: "Term (e.g. 2025–2026, optional)", widget: "string", required: false }
+          - label: "Members (shown in this order inside each row)"
+            name: "members"
+            widget: "list"
+            summary: "{{fields.role}} | {{fields.name}}"
+            fields:
+              - { name: "name",      label: "Full name", widget: "string" }
+              - { name: "role",      label: "Role", widget: "string" }
+              - { name: "country",   label: "Country (optional)", widget: "string", required: false }
+              - { name: "level",     label: "Row in the pyramid (1 = top, optional)", widget: "number", value_type: "int", required: false }
+              - { name: "small",     label: "Slightly smaller card (deputy next to the main post)", widget: "boolean", required: false, default: false }
+              - { name: "photo",     label: "Photo (portrait, optional)", widget: "image", required: false }
+              - { name: "instagram", label: "Instagram link (optional)", widget: "string", required: false }
+              - { name: "linkedin",  label: "LinkedIn link (optional)", widget: "string", required: false }
+
+  # --- Statutes & Regulations ---
+  - name: "statutes"
+    label: "Statutes & Regulations"
+    files:
+      - label: "Statutes Page Settings"
+        name: "statutesSettings"
+        file: "data/statutes/statutes.json"
+        format: "json"
+        fields:
+          - label: "English PDF"
+            name: "pdf_en"
+            widget: "file"
+            media_folder: "docs"
+            public_folder: "/docs"
+
+          - label: "Turkish PDF"
+            name: "pdf_tr"
+            widget: "file"
+            media_folder: "docs"
+            public_folder: "/docs"
+
+          - label: "Last Adopted Date"
+            name: "last_adopted"
+            widget: "string"
+            default: ""
+
+          - label: "Previous versions (listed under the current statutes)"
+            name: "versions"
+            widget: "list"
+            summary: "{{fields.label}}"
+            fields:
+              - { name: "label",  label: "Name (for example: Statutes 2024)", widget: "string" }
+              - { name: "date",   label: "Date adopted (optional)", widget: "string", required: false }
+              - { name: "pdf",    label: "PDF", widget: "file", media_folder: "docs", public_folder: "/docs" }
+
+          - label: "Questions and answers (shown under the PDFs)"
+            name: "faq"
+            widget: "list"
+            summary: "{{fields.q}}"
+            fields:
+              - { name: "q", label: "Question", widget: "string" }
+              - { name: "a", label: "Answer", widget: "text" }

@@ -1,0 +1,64 @@
+{
+  "pages": [
+    {
+      "page": "about",
+      "symbol": "funtunfunefu",
+      "meaning": "Siamese crocodiles: unity, because infighting harms us all."
+    },
+    {
+      "page": "team",
+      "symbol": "adinkrahene",
+      "meaning": "Chief of the Adinkra symbols: greatness, charisma and leadership."
+    },
+    {
+      "page": "join",
+      "symbol": "nkonsonkonson",
+      "meaning": "Chain links: unity, community and the bonds between people."
+    },
+    {
+      "page": "gallery",
+      "symbol": "sankofa-heart",
+      "meaning": "Go back and get it: learn from the past."
+    },
+    {
+      "page": "statutes",
+      "symbol": "mmara-krado",
+      "meaning": "Seal of law: justice, fairness and respect for the rules."
+    },
+    {
+      "page": "resources",
+      "symbol": "nyansapo",
+      "meaning": "Wisdom knot: wisdom, ingenuity and patience."
+    },
+    {
+      "page": "announcements",
+      "symbol": "akoben",
+      "meaning": "War horn: stay alert and ready."
+    },
+    {
+      "page": "event",
+      "symbol": "maasai",
+      "meaning": "Worn to dance and celebrate: each colour carries a meaning, and the collar maps the village."
+    },
+    {
+      "page": "services",
+      "symbol": "sema-tawy",
+      "meaning": "Union of the Two Lands: papyrus and lotus tied together around one stem, the sign of unity."
+    },
+    {
+      "page": "contact",
+      "symbol": "mate-masie",
+      "meaning": "What I hear, I keep: wisdom, knowledge and prudence."
+    },
+    {
+      "page": "portfolios",
+      "symbol": "nea-onnim",
+      "meaning": "He who does not know can know from learning: knowledge and lifelong learning."
+    },
+    {
+      "page": "alumni",
+      "symbol": "sankofa",
+      "meaning": "Go back and get it: learn from the past, keep what is worth carrying forward."
+    }
+  ]
+}

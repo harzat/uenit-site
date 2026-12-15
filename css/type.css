@@ -1,0 +1,43 @@
+/* Site typography: Bricolage Grotesque for titles, Instrument Sans for text (validated 2026-12-10) */
+.ct-form select,.pf-more,body,input,select,textarea,button,.top .nav-dd-btn,body .lang-sel,.ev .ev-day span{font-family:"Instrument Sans",system-ui,-apple-system,sans-serif}
+body{font-size:16px;line-height:1.6}
+body .btn{font-family:"Instrument Sans",system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:.015em}
+.pres .pres-msg{font-family:"Instrument Sans",system-ui,sans-serif;font-weight:400;font-size:clamp(20px,2.2vw,25px);line-height:1.55}
+.pres-label,.kicker{font-family:"Instrument Sans",system-ui,sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em}
+
+/* Display family for headings and large numbers */
+h1,h2,h3,.hl,body .s-initials,.motm-pic #motmInit,.ev .ev-day b,.stat b{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-optical-sizing:auto}
+body .s-initials,.motm-pic #motmInit,.ev .ev-day b{font-stretch:80%;font-weight:800}
+main h1{font-stretch:85%;font-weight:800;font-size:clamp(40px,5.8vw,68px);line-height:1;letter-spacing:-.035em}
+main h2{font-stretch:85%;font-weight:700;font-size:clamp(30px,4.4vw,52px);line-height:1.02;letter-spacing:-.03em}
+main h3{font-stretch:92%;font-weight:700;letter-spacing:-.015em}
+section .motm-txt h3{font-stretch:85%;font-weight:700;letter-spacing:-.025em}
+
+/* Hero display scale (higher specificity than home-sober.css, which loads after this file) */
+.stage .copy .hl{font-size:clamp(50px,9.4vw,84px);line-height:.92;font-weight:800;letter-spacing:-.035em;font-stretch:75%}
+.stage .copy h1.hl{font-size:clamp(48px,8.35vw,76px);line-height:.94;font-weight:800;letter-spacing:-.035em;font-stretch:75%}
+.stage .copy .lead{font-size:clamp(16px,1.6vw,18px);line-height:1.55}
+
+/* Desktop split hero (38% text column in home-sober.css, ~16:9 media frame) */
+@media(min-width:901px){
+  .hero .stage{min-height:max(420px,calc(100vh - 150px))}
+  .stage .copy{padding:28px 24px 28px 36px}
+  .stage .copy .hl{font-size:clamp(40px,4.8vw,58px);line-height:.94}
+  .stage .copy h1.hl{font-size:clamp(36px,4.2vw,52px);line-height:.96}
+  .stage .copy .lead{font-size:17px;line-height:1.5}
+}
+
+/* Override home-sober.css (600px) and home-v2.css (520px) phone rules */
+@media(max-width:600px){
+  main h1{font-size:38px}
+  main h2,main #svcTitle{font-size:28px;line-height:1.05}
+  .stage .copy .hl{font-size:48px;line-height:.94}
+  .stage .copy h1.hl{font-size:46px;line-height:.94}
+  .stage .copy .lead{font-size:16px;line-height:1.55}
+}
+@media(max-width:520px){
+  .hero .stage{height:600px}
+  .stage .copy .hl{font-size:48px;line-height:.94}
+  .stage .copy h1.hl{font-size:46px;line-height:.94}
+  .stage .copy .lead{font-size:16px;line-height:1.55}
+}
