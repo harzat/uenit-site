@@ -1,10 +1,10 @@
 {
   "title": "Join the Union",
-  "intro": "Rejoignez l'UENIT sur WhatsApp pour rester en lien avec les étudiants nigériens en Turquie.",
+  "intro": "Adhérez en ligne sur le portail des membres et recevez votre carte de membre numérique.",
   "steps": [],
   "fee": "",
   "feeNote": "",
   "iban": "",
   "cardNote": "",
-  "applyUrl": "https://wa.me/905360135704"
+  "applyUrl": "https://uenit-portal.brvmetrics.workers.dev/apply"
 }
