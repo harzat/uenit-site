@@ -1066,7 +1066,8 @@
             var t = el("div", "t-body");
             if (m.role) t.appendChild(el("p", "t-role", m.role));
             t.appendChild(el("h3", null, m.name));
-            if (m.country) t.appendChild(el("p", "t-country", m.country));
+            var meta = [m.field, m.city, m.country].filter(Boolean).join(" \u00b7 ");
+            if (meta) t.appendChild(el("p", "t-country", meta));
             c.appendChild(t); grid.appendChild(c);
           });
           sec.appendChild(grid);

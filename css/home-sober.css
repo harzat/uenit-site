@@ -206,7 +206,7 @@ section{padding:72px 0}
 /* team page: member cards flat, photo keeps a small radius */
 .t-card{border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
 .t-ph{border-radius:6px;overflow:hidden}
-@media(max-width:600px){.t-row:has(>:nth-child(5)){flex-wrap:wrap;width:calc(var(--w) * 3 + 40px);margin-left:auto;margin-right:auto}.t-row:has(>:nth-child(4)):not(:has(>:nth-child(5))){gap:10px;--w:125px}.t-row:has(>:nth-child(4)):not(:has(>:nth-child(5))) .t-body{padding:10px 2px 12px}}
+@media(max-width:600px){.t-row:has(>:nth-child(5)){flex-wrap:wrap;width:calc(var(--w) * 3 + 40px);margin-left:auto;margin-right:auto}.t-row:has(>:nth-child(4)):not(:has(>:nth-child(5))){flex-wrap:wrap;gap:16px;--w:calc(50% - 8px)}.t-row:has(>:nth-child(4)):not(:has(>:nth-child(5))) .t-body{padding:10px 4px 12px}}
 /* alumni cards smaller so a long list stays tidy (4 to 5 per row, 2 on a phone) */
 .m-grid{grid-template-columns:repeat(auto-fit,minmax(180px,210px));gap:16px}
 .m-text{left:14px;right:14px;bottom:14px}

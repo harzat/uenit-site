@@ -377,7 +377,7 @@ footer .small{margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255
 .t-group+.t-group{margin-top:72px}
 .t-group h2{text-align:center;margin-bottom:32px}
 .t-term{display:block;margin-top:8px;font:500 16px/1 Roboto,sans-serif;color:var(--muted)}
-.t-row{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;--w:240px}.t-row:has(.sm){align-items:flex-end}
+.t-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:20px;--w:240px}
 .t-row+.t-row{margin-top:28px}
 .t-card{width:var(--w);display:flex;flex-direction:column;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 6px 18px rgba(15,23,42,.06)}
 .t-ph{position:relative;aspect-ratio:4/5;background:#f3f1ea;display:grid;place-items:center}
@@ -391,10 +391,12 @@ footer .small{margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255
 /* rows per level of responsibility; a deputy next to the main post gets a slightly smaller card (.sm), bottoms aligned */
 .t-row.lv2,.t-row.lv3{--w:210px}
 .t-row.lv4,.t-row.lv5{gap:16px;--w:170px}
-.t-card.sm{width:calc(var(--w) * .85)}
+.t-card.sm{width:calc(var(--w) * .85);margin-top:calc(var(--w) * .1875)}
 .t-row.lv3 .t-card.sm{width:150px}.t-row.lv3 .t-card.sm .t-role{font-size:11px}.t-row.lv3 .t-card.sm h3{font-size:15px}
 .t-row.lv4 .t-body,.t-row.lv5 .t-body{padding:12px 10px 14px}.t-row.lv4 .t-role,.t-row.lv5 .t-role{font-size:11px}.t-row.lv4 .t-card h3,.t-row.lv5 .t-card h3{font-size:15px}
 .t-row{flex-wrap:nowrap}.t-card{flex:none}
+@media(max-width:920px){.t-row.lv3{--w:168px;gap:14px}}
+@media(max-width:600px){.t-row.lv1,.t-row.lv2{--w:158px;gap:12px}.t-row.lv3{flex-wrap:wrap;--w:calc(50% - 8px);gap:16px}.t-body{padding:10px 6px 12px}.t-card h3{font-size:15px}.t-role{font-size:11px}}
 /* gallery page: grid values from ASSEGTUR's gallery source (grid-cols 1/2/3/4 at 640/768/1024 px, gap 16px, max width 1280px) */
 .g-wrap{max-width:1328px}
 .g-covers{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}

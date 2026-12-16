@@ -558,6 +558,8 @@ collections:
             fields:
               - { name: "name",      label: "Full name", widget: "string" }
               - { name: "role",      label: "Role", widget: "string" }
+              - { name: "field",     label: "Filière (optionnel)", widget: "string", required: false }
+              - { name: "city",      label: "Ville en Turquie (optionnel)", widget: "string", required: false }
               - { name: "country",   label: "Country (optional)", widget: "string", required: false }
               - { name: "level",     label: "Row in the pyramid (1 = top, optional)", widget: "number", value_type: "int", required: false }
               - { name: "small",     label: "Slightly smaller card (deputy next to the main post)", widget: "boolean", required: false, default: false }
@@ -578,6 +580,8 @@ collections:
             fields:
               - { name: "name",      label: "Full name", widget: "string" }
               - { name: "role",      label: "Role", widget: "string" }
+              - { name: "field",     label: "Filière (optionnel)", widget: "string", required: false }
+              - { name: "city",      label: "Ville en Turquie (optionnel)", widget: "string", required: false }
               - { name: "country",   label: "Country (optional)", widget: "string", required: false }
               - { name: "level",     label: "Row in the pyramid (1 = top, optional)", widget: "number", value_type: "int", required: false }
               - { name: "small",     label: "Slightly smaller card (deputy next to the main post)", widget: "boolean", required: false, default: false }
@@ -598,6 +602,8 @@ collections:
             fields:
               - { name: "name",      label: "Full name", widget: "string" }
               - { name: "role",      label: "Role", widget: "string" }
+              - { name: "field",     label: "Filière (optionnel)", widget: "string", required: false }
+              - { name: "city",      label: "Ville en Turquie (optionnel)", widget: "string", required: false }
               - { name: "country",   label: "Country (optional)", widget: "string", required: false }
               - { name: "level",     label: "Row in the pyramid (1 = top, optional)", widget: "number", value_type: "int", required: false }
               - { name: "small",     label: "Slightly smaller card (deputy next to the main post)", widget: "boolean", required: false, default: false }

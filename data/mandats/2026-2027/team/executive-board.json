@@ -5,12 +5,16 @@
     {
       "name": "Abdoul Rachid Habou Malam",
       "role": "Président",
+      "field": "Architecture",
+      "city": "Istanbul",
       "level": 1,
       "photo": "/img/mandats/2026-2027/team/president-abdoul-rachid-habou-malam.jpg"
     },
     {
       "name": "Ali Abdoulaye Sani",
       "role": "Vice-président",
+      "field": "Relations internationales",
+      "city": "Kütahya",
       "level": 1,
       "small": true,
       "photo": "/img/mandats/2026-2027/team/vp-ali-abdoulaye-sani.jpg"
@@ -18,12 +22,16 @@
     {
       "name": "Younoussa Emoud Annousra",
       "role": "Secrétaire général",
+      "field": "Génie civil",
+      "city": "Bursa",
       "level": 2,
       "photo": "/img/mandats/2026-2027/team/sg-younoussa-emoud-annousra.jpg"
     },
     {
       "name": "Ousmane Badaoui Halilo",
       "role": "Secrétaire général adjoint",
+      "field": "Commerce international",
+      "city": "Kütahya",
       "level": 2,
       "small": true,
       "photo": "/img/mandats/2026-2027/team/sga-ousmane-badaoui-halilo.jpg"
@@ -31,24 +39,32 @@
     {
       "name": "Maliki Oumarou Alio",
       "role": "Secrétaire chargé de l'information et de la communication",
+      "field": "Génie civil",
+      "city": "Çanakkale",
       "level": 3,
       "photo": "/img/mandats/2026-2027/team/scic-maliki-oumarou-alio.jpg"
     },
     {
       "name": "Nourachams Salifou Mai Sanda",
       "role": "Secrétaire chargée des affaires culturelles et sportives",
+      "field": "Économie",
+      "city": "Istanbul",
       "level": 3,
       "photo": "/img/mandats/2026-2027/team/scacs-nourachams-salifou-mai-sanda.jpg"
     },
     {
       "name": "Mohamed Gado Noma",
       "role": "Secrétaire chargé des affaires académiques et sociales",
+      "field": "Économie",
+      "city": "Eskişehir",
       "level": 3,
       "photo": "/img/mandats/2026-2027/team/scaas-mohamed-gado-noma.jpg"
     },
     {
       "name": "Hadiza Mahamane Abdoulaye",
       "role": "Trésorière générale",
+      "field": "Relations internationales",
+      "city": "Istanbul",
       "level": 3,
       "photo": "/img/mandats/2026-2027/team/tresoriere-hadiza-mahamane-abdoulaye.jpg"
     }
