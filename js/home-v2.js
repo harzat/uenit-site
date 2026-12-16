@@ -249,8 +249,10 @@
         var cities = fallbackCities.map(function (c) {
           return { name: String(c.name), coords: [Number(c.coords[0]), Number(c.coords[1])], major: !!c.major, count: Number(c.count) || 0 };
         });
-        if (Array.isArray(data.byCity) && data.byCity.length) {
-          cities = data.byCity.filter(function (item) { return item && item.name && Number(item.count) > 0; }).map(function (item) {
+        var liveCities = Array.isArray(data.byCity) ? data.byCity.filter(function (item) { return item && item.name && Number(item.count) > 0; }) : [];
+        // Keep the configured cities when no city has a member count yet (fallback data or empty portal).
+        if (liveCities.length) {
+          cities = liveCities.map(function (item) {
             return { name: String(item.name), coords: [0, 0], major: false, count: Number(item.count) || 0 };
           });
         }
