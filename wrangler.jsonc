@@ -3,11 +3,11 @@
   "name": "uenit-site",
   "main": "worker/site.js",
   "compatibility_date": "2026-11-01",
-  // Custom domains on Cloudflare (www.uenit.org redirects 301 to uenit.org).
-  "routes": [
-    { "pattern": "uenit.org", "custom_domain": true },
-    { "pattern": "www.uenit.org", "custom_domain": true }
-  ],
+  // Custom domains on Cloudflare (uncomment once Workers Builds runs on the UENIT Cloudflare account owning uenit.org).
+  // "routes": [
+  //   { "pattern": "uenit.org", "custom_domain": true },
+  //   { "pattern": "www.uenit.org", "custom_domain": true }
+  // ],
   // The site files are served as they are; .assetsignore keeps the Worker code, notes and heavy unused files out.
   "assets": {
     "directory": ".",
