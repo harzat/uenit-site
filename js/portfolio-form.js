@@ -55,7 +55,7 @@
       f.reset(); count.textContent = "0 / 60 words"; count.className = "";
       say(r.test ? "Test mode: nothing was sent. When the site is online, your request goes to the board." : "Thank you. We check your request and your card will appear on the Portfolios page.", false);
     }).catch(function (err) {
-      say(err.message === "offline" ? "This form is not online yet. Please try again later or write to uenitniger@gmail.com." : (err.message === "photo" ? "We could not read this photo. Try another JPG or PNG." : "Sorry, something went wrong. " + (err.message && err.message !== "failed" ? err.message + " " : "") + "Please try again."), true);
+      say(err.message === "offline" ? "This form is not online yet. Please try again later or write to contact@uenit.org." : (err.message === "photo" ? "We could not read this photo. Try another JPG or PNG." : "Sorry, something went wrong. " + (err.message && err.message !== "failed" ? err.message + " " : "") + "Please try again."), true);
     }).then(function () { btn.disabled = false; });
   });
 })();

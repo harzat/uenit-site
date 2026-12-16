@@ -3,7 +3,11 @@
   "name": "uenit-site",
   "main": "worker/site.js",
   "compatibility_date": "2026-11-01",
-  // Domain and secrets to set later.
+  // Custom domains on Cloudflare (www.uenit.org redirects 301 to uenit.org).
+  "routes": [
+    { "pattern": "uenit.org", "custom_domain": true },
+    { "pattern": "www.uenit.org", "custom_domain": true }
+  ],
   // The site files are served as they are; .assetsignore keeps the Worker code, notes and heavy unused files out.
   "assets": {
     "directory": ".",
@@ -16,11 +20,11 @@
   "send_email": [{ "name": "MAIL", "destination_address": "uenitniger@gmail.com" }],
   // Secrets set by the owner: GITHUB_TOKEN, SUPABASE_SERVICE_ROLE_KEY, GITHUB_OAUTH_ID, GITHUB_OAUTH_SECRET.
   "vars": {
-    "MAIL_FROM": "",
+    "MAIL_FROM": "noreply@uenit.org",
     "MAIL_TO": "uenitniger@gmail.com",
     "SUPABASE_URL": "",
     "GITHUB_REPO": "harzat/uenit-site",
     "GITHUB_BRANCH": "main",
-    "ALLOWED_ORIGINS": ""
+    "ALLOWED_ORIGINS": "https://uenit.org,https://www.uenit.org"
   }
 }

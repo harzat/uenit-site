@@ -487,8 +487,8 @@ collections:
             summary: "{{fields.name}} | {{fields.handle}}"
             fields:
               - { name: "name", label: "Name shown (e.g. WhatsApp)", widget: "string" }
-              - { name: "handle", label: "Account or address shown (e.g. uenitniger@gmail.com)", widget: "string", required: false }
-              - { name: "url", label: "Link (for an email write mailto:uenitniger@gmail.com)", widget: "string" }
+              - { name: "handle", label: "Account or address shown (e.g. contact@uenit.org)", widget: "string", required: false }
+              - { name: "url", label: "Link (for an email write mailto:contact@uenit.org)", widget: "string" }
               - { name: "icon", label: "Icon", widget: "select", options: ["email", "instagram", "facebook", "linkedin", "tiktok", "youtube", "whatsapp", "phone", "link"], default: "link" }
 
   # --- Gallery events ---

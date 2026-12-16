@@ -216,12 +216,45 @@
     function rgbStr(c) { return "rgb(" + c[0] + "," + c[1] + "," + c[2] + ")"; }
 
     getJSON("data/home/stats.json").then(function (cfg) {
-      if (!cfg || cfg.show === false || !cfg.apiUrl) return;
-      return fetch(location.hostname === "localhost" ? "http://localhost:3000/api/public/stats" : cfg.apiUrl).then(function (r) {
-        if (!r.ok) throw new Error(r.status);
-        return r.json();
-      }).then(function (data) {
-        var m = Number(data && data.members), c = Number(data && data.countries), u = Number(data && data.universities);
+      if (!cfg || cfg.show === false) return;
+      var fallbackCities = Array.isArray(cfg.cities) ? cfg.cities.filter(function (x) {
+        return x && x.name && Array.isArray(x.coords) && x.coords.length === 2;
+      }) : [];
+      var fallbackData = cfg.fallback ? {
+        members: Number(cfg.fallback.members) || 0,
+        countries: fallbackCities.length || Number(cfg.fallback.cities) || 0,
+        universities: Number(cfg.fallback.universities) || 0,
+        byCity: fallbackCities.map(function (c) { return { name: c.name, count: Number(c.count) || 0 }; }),
+        newCountry: null
+      } : null;
+
+      var apiTarget = cfg.apiUrl
+        ? (location.hostname === "localhost" ? "http://localhost:3001/api/public/stats" : cfg.apiUrl)
+        : "";
+      function fetchWithTimeout(url, ms) {
+        if (typeof AbortController === "undefined") return fetch(url);
+        var ctrl = new AbortController();
+        var timer = setTimeout(function () { ctrl.abort(); }, ms);
+        return fetch(url, { signal: ctrl.signal }).finally(function () { clearTimeout(timer); });
+      }
+      var fetchPromise = apiTarget
+        ? fetchWithTimeout(apiTarget, location.hostname === "localhost" ? 600 : 3500)
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+            .catch(function () { return fallbackData; })
+        : Promise.resolve(fallbackData);
+
+      return fetchPromise.then(function (data) {
+        if (!data) return;
+        var m = Number(data.members), u = Number(data.universities);
+        var cities = fallbackCities.map(function (c) {
+          return { name: String(c.name), coords: [Number(c.coords[0]), Number(c.coords[1])], major: !!c.major, count: Number(c.count) || 0 };
+        });
+        if (Array.isArray(data.byCity) && data.byCity.length) {
+          cities = data.byCity.filter(function (item) { return item && item.name && Number(item.count) > 0; }).map(function (item) {
+            return { name: String(item.name), coords: [0, 0], major: false, count: Number(item.count) || 0 };
+          });
+        }
+        var c = Number(data.cities) || cities.length || Number(data.countries) || 0;
         if (!isFinite(m) || !isFinite(c) || !isFinite(u)) return;
         function setText(id, val) { var n = document.getElementById(id); if (n && val) n.textContent = val; }
         setText("statsTitle", cfg.title);
@@ -240,11 +273,11 @@
           if (cfg.verifyText) verifyLink.textContent = cfg.verifyText;
           if (cfg.verifyUrl) verifyLink.href = cfg.verifyUrl;
         }
-        var memberWord = cfg.memberWord || "member";
-        var membersWord = cfg.membersWord || "members";
-        var resetLabel = cfg.resetLabel || "Re-centre on Africa";
-        var pinLabel = cfg.pinLabel || "Turquie";
-        var pinTooltip = cfg.pinTooltip || "UENIT";
+        var memberWord = cfg.memberWord || "membre";
+        var membersWord = cfg.membersWord || "membres";
+        var resetLabel = cfg.resetLabel || "Recentrer sur la Turquie";
+        var nigerLabel = cfg.pinLabel || "Niger";
+        var nigerTooltip = cfg.pinTooltip || "Pays d'origine";
         var resetBtn = document.getElementById("statsGlobeReset");
         if (resetBtn && cfg.resetLabel) {
           var freshBtn = resetBtn.cloneNode(true);
@@ -259,43 +292,23 @@
         var stage = document.getElementById("statsGlobeStage");
         var canvas = document.getElementById("statsGlobe");
         var tip = document.getElementById("statsGlobeTip");
-        var list = (Array.isArray(data.byCountry) ? data.byCountry : []).filter(function (x) { return x && x.name && Number(x.count) > 0; });
-        var byCode = {}, byName = {}, maxCount = 0;
-        if (chipsBox && chipsWrap && list.length) {
+        if (chipsBox && chipsWrap && cities.length) {
           chipsBox.innerHTML = "";
-          list.forEach(function (x) {
-            var count = Math.round(Number(x.count)) || 0;
-            if (count > maxCount) maxCount = count;
-            var code = String(x.code || "").trim().toUpperCase();
-            if (code) {
-              if (!byCode[code]) byCode[code] = { count: 0, name: String(x.name) };
-              byCode[code].count += count;
-            }
-            byName[String(x.name).trim().toLowerCase()] = { count: count, name: String(x.name) };
+          cities.forEach(function (city) {
             var li = el("li");
-            li.appendChild(el("span", null, String(x.name)));
-            li.appendChild(document.createTextNode(" "));
-            li.appendChild(el("b", null, String(x.count)));
+            li.appendChild(el("span", null, city.name));
+            if (city.count > 0) {
+              li.appendChild(document.createTextNode(" "));
+              li.appendChild(el("b", null, String(city.count)));
+            }
             chipsBox.appendChild(li);
           });
           chipsWrap.hidden = false;
         }
         var newEl = document.getElementById("statsNew");
         if (newEl) {
-          var nc = data.newCountry;
-          var ncCode = nc && nc.code ? String(nc.code).trim().toUpperCase() : "";
-          var ncName = (ncCode && byCode[ncCode] && byCode[ncCode].name) || (nc && nc.name ? String(nc.name).trim() : "");
-          if (ncName) {
-            var welcomeLabel = (cfg.welcomeLabel || "Welcome,").trim();
-            newEl.innerHTML = "";
-            newEl.appendChild(el("span", null, welcomeLabel));
-            newEl.appendChild(document.createTextNode(" "));
-            newEl.appendChild(el("span", null, ncName));
-            newEl.hidden = false;
-          } else {
-            newEl.innerHTML = "";
-            newEl.hidden = true;
-          }
+          newEl.innerHTML = "";
+          newEl.hidden = true;
         }
         var targets = [
           [document.getElementById("statsMembers"), Math.round(m)],
@@ -334,171 +347,138 @@
           obs.observe(sec);
         }
 
-        if (!list.length || !globeBox || !stage || !canvas) return;
+        if (!cities.length || !globeBox || !stage || !canvas) return;
         function fallbackToChips() {
           globeBox.hidden = true;
         }
         globeBox.hidden = false;
 
-        var globeLoading = false;
-        function startGlobe() {
-          if (globeLoading) return;
-          globeLoading = true;
+        // Normalize Turkish province names for reliable matching (İstanbul/Istanbul, Afyon/Afyonkarahisar, etc.)
+        function normCity(s) {
+          return String(s || "")
+            .replace(/İ/g, "i").replace(/I/g, "i").replace(/ı/g, "i")
+            .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase().replace(/[^a-z0-9]+/g, "").trim();
+        }
+        var CITY_ALIASES = {
+          "afyonkarahisar": "afyon",
+          "izmit": "kocaeli",
+          "antakya": "hatay",
+          "adapazari": "sakarya",
+          "icel": "mersin"
+        };
+        function cityKey(s) {
+          var k = normCity(s);
+          return CITY_ALIASES[k] || k;
+        }
+
+        var activeMap = {};
+        var maxCount = 0;
+        cities.forEach(function (city) {
+          var k = cityKey(city.name);
+          var cnt = Math.round(Number(city.count)) || 0;
+          if (cnt > maxCount) maxCount = cnt;
+          activeMap[k] = { name: city.name, count: cnt, major: !!city.major, active: true };
+        });
+
+        var mapLoading = false;
+        function startMap() {
+          if (mapLoading) return;
+          mapLoading = true;
           var scripts = loadScript("lib/geo/d3-array.min.js")
-            .then(function () { return loadScript("lib/geo/d3-geo.min.js"); })
-            .then(function () { return loadScript("lib/geo/topojson-client.min.js"); });
-          var africaReq = fetch("data/geo/africa-50m.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
-          var landReq = fetch("data/geo/land-110m.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
-          Promise.all([scripts, africaReq, landReq]).then(function (res) {
-            mountGlobe(res[1], res[2]);
+            .then(function () { return loadScript("lib/geo/d3-geo.min.js"); });
+          var trReq = fetch("data/geo/turkey-provinces.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+          Promise.all([scripts, trReq]).then(function (res) {
+            mountTurkeyMap(res[1]);
           }).catch(fallbackToChips);
         }
 
-        function mountGlobe(africaTopo, landTopo) {
-          if (!window.d3 || !d3.geoOrthographic || !d3.geoPath || !d3.geoGraticule10 || !d3.geoContains || !window.topojson || !topojson.feature) {
+        function mountTurkeyMap(trGeo) {
+          if (!window.d3 || !d3.geoMercator || !d3.geoPath || !d3.geoContains) {
             throw new Error("Geo libraries missing");
           }
+          var features = (trGeo && trGeo.features) || [];
+          if (!features.length) throw new Error("Empty Türkiye features");
           var ctx = canvas.getContext("2d");
           if (!ctx) throw new Error("No 2D canvas context");
-          var africa = topojson.feature(africaTopo, africaTopo.objects.countries);
-          var africaFeatures = africa && africa.features ? africa.features : [];
-          var worldLand = topojson.feature(landTopo, landTopo.objects.land);
-          if (!africaFeatures.length) throw new Error("Empty geo features");
-          var graticule = d3.geoGraticule10();
 
-          var START_ROT = [75, -12], START_ZOOM = 1.0;
-          var AFRICA_ROT = [-17, -2], AFRICA_ZOOM = 1.22;
-          var MIN_ZOOM = 1.0, MAX_ZOOM = 2.5;
-          var PIN_COORDS = [30.5206, 39.7767], PULSE_MS = 2400, PIN_TIP = {};
-          var rot = reduced ? AFRICA_ROT.slice() : START_ROT.slice();
-          var zoom = reduced ? AFRICA_ZOOM : START_ZOOM;
-          var size = 0, dpr = 1, cx = 0, cy = 0, discRadius = 0;
+          var width = 0, height = 0, dpr = 1;
           var activeFeat = null, lastTipFeat = null;
-          var animRaf = 0, drawRaf = 0, pulseRaf = 0, dirty = false;
-          var globeInView = false, introPlayed = reduced, userInteracted = false;
-
-          var projection = d3.geoOrthographic().clipAngle(90);
+          var projection = d3.geoMercator();
           var path = d3.geoPath(projection, ctx);
+          var screenPath = d3.geoPath(projection);
 
-          function countryInfo(feat) {
+          function provinceInfo(feat) {
             var p = (feat && feat.properties) || {};
-            var code = String(p.a2 || "").trim().toUpperCase();
-            var hit = (code && byCode[code]) || (p.name && byName[String(p.name).trim().toLowerCase()]) || null;
-            return { name: (hit && hit.name) || p.name || code || "", count: hit ? hit.count : 0 };
+            var rawName = String(p.name || "").trim();
+            var hit = activeMap[cityKey(rawName)] || null;
+            return {
+              name: (hit && hit.name) || rawName,
+              count: hit ? hit.count : 0,
+              active: !!hit,
+              major: !!(hit && hit.major)
+            };
           }
+
           function getPalette() {
             var dark = root.getAttribute("data-theme") === "dark";
             var cs = getComputedStyle(root);
-            var bgRgb = parseColor(cs.getPropertyValue("--bg"), dark ? [1, 30, 65] : [250, 250, 253]);
-            var ocean = rgbStr(bgRgb);
-            var brand = parseColor(cs.getPropertyValue("--accent"), dark ? [63, 168, 102] : [13, 99, 46]);
+            var bgRgb = parseColor(cs.getPropertyValue("--bg"), dark ? [13, 26, 18] : [255, 255, 255]);
+            var brand = parseColor(cs.getPropertyValue("--accent"), dark ? [18, 148, 74] : [10, 107, 46]);
             if (dark) {
               return {
-                c1: [24, 92, 62],
+                c1: [24, 92, 58],
                 c2: brand,
-                c3: [172, 245, 200],
-                ocean: ocean,
-                rim: "rgba(255,255,255,0.11)",
-                grat: "rgba(255,255,255,0.045)",
-                otherLand: "#18283B",
-                zero: "#2E3B4B",
-                border: rgbStr(mixRgb(bgRgb, [0, 0, 0], 0.35)),
-                hoverBorder: "#E6FFF0",
-                pinRgb: [172, 245, 200],
-                pinColor: rgbStr([172, 245, 200]),
-                pinHalo: ocean
+                c3: [130, 224, 168],
+                inactive: "#1B2E22",
+                hoverInactive: "#243D2D",
+                border: rgbStr(mixRgb(bgRgb, [0, 0, 0], 0.3)),
+                hoverBorder: "#D9F7E4",
+                label: "#EAF7EF",
+                labelHalo: rgbStr(bgRgb)
               };
             }
             return {
-              c1: mixRgb(brand, [235, 249, 240], 0.56),
+              c1: mixRgb(brand, [232, 247, 237], 0.52),
               c2: brand,
-              c3: [14, 42, 34],
-              ocean: ocean,
-              rim: "rgba(14,42,34,0.10)",
-              grat: "rgba(14,42,34,0.045)",
-              otherLand: "#ECEAE6",
-              zero: "#DDDAD2",
+              c3: [11, 61, 32],
+              inactive: "#E5E3DD",
+              hoverInactive: "#D6D3CB",
               border: "#FFFFFF",
-              hoverBorder: "#0E2A22",
-              pinRgb: [14, 42, 34],
-              pinColor: "#0E2A22",
-              pinHalo: "#FFFFFF"
+              hoverBorder: "#0B3D20",
+              label: "#0B3D20",
+              labelHalo: "#FFFFFF"
             };
           }
-          function pinScreenPos() {
-            if (!size) return null;
-            if (d3.geoDistance && d3.geoDistance(PIN_COORDS, [-rot[0], -rot[1]]) >= Math.PI / 2 - 0.05) return null;
-            projection.translate([cx, cy]).scale(discRadius * zoom).rotate([rot[0], rot[1], 0]);
-            var p = projection(PIN_COORDS);
-            if (!p || !isFinite(p[0]) || !isFinite(p[1])) return null;
-            var dx = p[0] - cx, dy = p[1] - cy;
-            if (dx * dx + dy * dy > discRadius * discRadius) return null;
-            return p;
-          }
-          function shouldPulse() {
-            return !reduced && globeInView && !document.hidden && !animRaf && !!pinScreenPos();
-          }
-          function stopPulse() {
-            if (pulseRaf) { cancelAnimationFrame(pulseRaf); pulseRaf = 0; }
-          }
-          function pulseTick(ts) {
-            pulseRaf = 0;
-            if (!shouldPulse()) {
-              if (dirty) draw(ts);
-              return;
+
+          function fillFor(info, pal, hovered) {
+            if (!info.active) return hovered ? pal.hoverInactive : pal.inactive;
+            if (maxCount > 0 && info.count > 0) {
+              var t = maxCount > 1 ? Math.sqrt((info.count - 1) / (maxCount - 1)) : 0.5;
+              var rgb = t <= 0.5 ? mixRgb(pal.c1, pal.c2, t * 2) : mixRgb(pal.c2, pal.c3, (t - 0.5) * 2);
+              return rgbStr(hovered ? mixRgb(rgb, pal.c3, 0.25) : rgb);
             }
-            draw(ts);
+            var base = info.major ? pal.c2 : pal.c1;
+            return rgbStr(hovered ? mixRgb(base, pal.c3, 0.25) : base);
           }
-          function syncPulse() {
-            if (shouldPulse()) {
-              if (!pulseRaf) pulseRaf = requestAnimationFrame(pulseTick);
-            } else {
-              stopPulse();
-            }
-          }
-          function fillFor(count, pal) {
-            if (count <= 0) return pal.zero;
-            var t = maxCount > 1 ? Math.sqrt((count - 1) / (maxCount - 1)) : 0.5;
-            var rgb = t <= 0.5 ? mixRgb(pal.c1, pal.c2, t * 2) : mixRgb(pal.c2, pal.c3, (t - 0.5) * 2);
-            return rgbStr(rgb);
-          }
-          function draw(ts) {
-            drawRaf = 0;
-            dirty = false;
-            if (!size) return;
-            var now = typeof ts === "number" ? ts : (window.performance ? performance.now() : Date.now());
+
+          function draw() {
+            if (!width || !height) return;
             var pal = getPalette();
-            projection.translate([cx, cy]).scale(discRadius * zoom).rotate([rot[0], rot[1], 0]);
+            var pad = Math.max(8, Math.round(width * 0.02));
+            projection.fitExtent([[pad, pad], [width - pad, height - pad]], trGeo);
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            ctx.clearRect(0, 0, size, size);
-
-            ctx.save();
-            ctx.beginPath();
-            ctx.arc(cx, cy, discRadius, 0, Math.PI * 2);
-            ctx.fillStyle = pal.ocean;
-            ctx.fill();
-            ctx.clip();
-
-            ctx.beginPath();
-            path(graticule);
-            ctx.strokeStyle = pal.grat;
-            ctx.lineWidth = 0.6;
-            ctx.stroke();
-
-            ctx.beginPath();
-            path(worldLand);
-            ctx.fillStyle = pal.otherLand;
-            ctx.fill();
+            ctx.clearRect(0, 0, width, height);
 
             ctx.lineJoin = "round";
-            ctx.lineWidth = 0.6;
+            ctx.lineWidth = 0.85;
             ctx.strokeStyle = pal.border;
-            for (var i = 0; i < africaFeatures.length; i++) {
-              var f = africaFeatures[i];
-              var info = countryInfo(f);
+            for (var i = 0; i < features.length; i++) {
+              var f = features[i];
+              var info = provinceInfo(f);
               ctx.beginPath();
               path(f);
-              ctx.fillStyle = fillFor(info.count, pal);
+              ctx.fillStyle = fillFor(info, pal, f === activeFeat);
               ctx.fill();
               ctx.stroke();
             }
@@ -507,413 +487,161 @@
               ctx.beginPath();
               path(activeFeat);
               ctx.strokeStyle = pal.hoverBorder;
-              ctx.lineWidth = 1.6;
+              ctx.lineWidth = 1.8;
               ctx.stroke();
             }
 
-            var pinPos = pinScreenPos();
-            if (pinPos) {
-              var px = pinPos[0], py = pinPos[1];
-              var pulseR, pulseAlpha;
-              if (reduced) {
-                pulseR = 10;
-                pulseAlpha = 0.28;
-              } else {
-                var phase = (now % PULSE_MS) / PULSE_MS;
-                pulseR = 6 + 10 * phase;
-                pulseAlpha = 0.45 * (1 - phase);
-              }
-              ctx.beginPath();
-              ctx.arc(px, py, pulseR, 0, Math.PI * 2);
-              ctx.strokeStyle = "rgba(" + pal.pinRgb[0] + "," + pal.pinRgb[1] + "," + pal.pinRgb[2] + "," + pulseAlpha.toFixed(3) + ")";
-              ctx.lineWidth = 1.5;
-              ctx.stroke();
-
-              ctx.beginPath();
-              ctx.arc(px, py, 5, 0, Math.PI * 2);
-              ctx.fillStyle = pal.pinColor;
-              ctx.fill();
-              ctx.lineWidth = 2;
-              ctx.strokeStyle = pal.pinHalo;
-              ctx.stroke();
-
-              ctx.font = '600 13px "Instrument Sans", system-ui, -apple-system, sans-serif';
-              ctx.textAlign = "left";
-              ctx.textBaseline = "middle";
-              ctx.lineJoin = "round";
-              ctx.miterLimit = 2;
-              ctx.lineWidth = 3;
-              ctx.strokeStyle = pal.pinHalo;
-              ctx.strokeText(pinLabel, px + 13, py);
-              ctx.fillStyle = pal.pinColor;
-              ctx.fillText(pinLabel, px + 13, py);
+            // Clean labels on key active provinces
+            var labelSize = width < 420 ? 9.5 : 11;
+            ctx.font = '600 ' + labelSize + 'px "Instrument Sans", system-ui, -apple-system, sans-serif';
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.lineJoin = "round";
+            ctx.miterLimit = 2;
+            ctx.lineWidth = 3;
+            for (var j = 0; j < features.length; j++) {
+              var lf = features[j];
+              var lInfo = provinceInfo(lf);
+              var showLbl = lInfo.major || (width >= 520 && lInfo.active && (lInfo.name === "Antalya" || lInfo.name === "Trabzon" || lInfo.name === "Samsun" || lInfo.name === "Kayseri" || lInfo.name === "Gaziantep" || lInfo.name === "Erzurum"));
+              if (!showLbl) continue;
+              var cen = screenPath.centroid(lf);
+              if (!cen || !isFinite(cen[0]) || !isFinite(cen[1])) continue;
+              var dy = lInfo.name === "İstanbul" ? -8 : 0;
+              ctx.strokeStyle = pal.labelHalo;
+              ctx.strokeText(lInfo.name, cen[0], cen[1] + dy);
+              ctx.fillStyle = pal.label;
+              ctx.fillText(lInfo.name, cen[0], cen[1] + dy);
             }
-            ctx.restore();
+          }
 
-            ctx.beginPath();
-            ctx.arc(cx, cy, discRadius, 0, Math.PI * 2);
-            ctx.strokeStyle = pal.rim;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-            syncPulse();
-          }
-          function scheduleDraw() {
-            dirty = true;
-            if (!drawRaf && !pulseRaf && !animRaf) drawRaf = requestAnimationFrame(draw);
-          }
           function resize() {
             var r = stage.getBoundingClientRect();
-            var w = Math.round(r.width);
-            if (!w) return;
+            var w = Math.round(r.width), h = Math.round(r.height);
+            if (!w || !h) return;
             dpr = Math.min(window.devicePixelRatio || 1, 3);
-            size = w;
-            cx = size / 2;
-            cy = size / 2;
-            discRadius = size * 0.475;
-            canvas.width = Math.round(size * dpr);
-            canvas.height = Math.round(size * dpr);
+            width = w;
+            height = h;
+            canvas.width = Math.round(width * dpr);
+            canvas.height = Math.round(height * dpr);
             draw();
-          }
-          function stopAnim() {
-            if (animRaf) { cancelAnimationFrame(animRaf); animRaf = 0; }
-          }
-          function animateTo(targetRot, targetZoom, dur) {
-            stopAnim();
-            stopPulse();
-            if (reduced || dur <= 0) {
-              rot = targetRot.slice();
-              zoom = targetZoom;
-              draw();
-              return;
-            }
-            var fromRot = rot.slice(), fromZoom = zoom;
-            var dLon = ((((targetRot[0] - fromRot[0] + 180) % 360) + 360) % 360) - 180;
-            var dLat = targetRot[1] - fromRot[1];
-            var dZoom = targetZoom - fromZoom;
-            var t0 = null;
-            function step(ts) {
-              if (t0 === null) t0 = ts;
-              var p = Math.min(1, (ts - t0) / dur);
-              var ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-              rot[0] = fromRot[0] + dLon * ease;
-              rot[1] = fromRot[1] + dLat * ease;
-              zoom = fromZoom + dZoom * ease;
-              if (p < 1) {
-                animRaf = requestAnimationFrame(step);
-                draw(ts);
-              } else {
-                animRaf = 0;
-                draw(ts);
-              }
-            }
-            animRaf = requestAnimationFrame(step);
           }
 
           function placeTip(px, py) {
             if (!tip || tip.hidden) return;
             var pad = 8;
             var w = tip.offsetWidth, h = tip.offsetHeight;
-            var tx = clamp(px, w / 2 + pad, size - w / 2 - pad);
-            var ty = py - 14;
-            if (ty - h < pad) ty = Math.min(size - pad, py + 22 + h);
+            var tx = clamp(px, w / 2 + pad, width - w / 2 - pad);
+            var ty = py - 12;
+            if (ty - h < pad) ty = Math.min(height - pad, py + 20 + h);
             tip.style.left = tx + "px";
             tip.style.top = ty + "px";
           }
+
           function showTip(feat, px, py) {
             if (!tip) return;
             if (feat !== lastTipFeat) {
               lastTipFeat = feat;
-              var info = countryInfo(feat);
+              var info = provinceInfo(feat);
               tip.innerHTML = "";
               tip.appendChild(el("span", null, info.name));
               var sep = el("span", null, " \u00b7 ");
               sep.setAttribute("aria-hidden", "true");
               tip.appendChild(sep);
-              tip.appendChild(el("span", null, String(info.count)));
-              tip.appendChild(document.createTextNode(" "));
-              tip.appendChild(el("span", null, info.count === 1 ? memberWord : membersWord));
+              if (info.count > 0) {
+                tip.appendChild(el("span", null, String(info.count)));
+                tip.appendChild(document.createTextNode(" "));
+                tip.appendChild(el("span", null, info.count === 1 ? memberWord : membersWord));
+              } else if (info.active) {
+                tip.appendChild(el("span", null, "Présence UENIT"));
+              } else {
+                tip.appendChild(el("span", null, "0 " + memberWord));
+              }
             }
             tip.hidden = false;
             placeTip(px, py);
-            if (window.uenitLang && window.uenitLang !== "en") {
-              requestAnimationFrame(function () { placeTip(px, py); });
-            }
           }
-          function showPinTip(px, py) {
-            if (!tip) return;
-            if (lastTipFeat !== PIN_TIP) {
-              lastTipFeat = PIN_TIP;
-              tip.innerHTML = "";
-              tip.appendChild(el("span", null, pinLabel));
-              var sep = el("span", null, " \u00b7 ");
-              sep.setAttribute("aria-hidden", "true");
-              tip.appendChild(sep);
-              tip.appendChild(el("span", null, pinTooltip));
-            }
-            tip.hidden = false;
-            placeTip(px, py);
-            if (window.uenitLang && window.uenitLang !== "en") {
-              requestAnimationFrame(function () { placeTip(px, py); });
-            }
-          }
+
           function hideTip() {
             if (!tip) return;
             tip.hidden = true;
             lastTipFeat = null;
           }
+
           function pointInCanvas(e) {
             var r = canvas.getBoundingClientRect();
             return [e.clientX - r.left, e.clientY - r.top];
           }
-          function hitPin(px, py) {
-            var p = pinScreenPos();
-            if (!p) return false;
-            return Math.hypot(px - p[0], py - p[1]) <= 12;
-          }
-          function hitAfrica(px, py) {
-            var dx = px - cx, dy = py - cy;
-            if (dx * dx + dy * dy > discRadius * discRadius) return null;
-            projection.translate([cx, cy]).scale(discRadius * zoom).rotate([rot[0], rot[1], 0]);
+
+          function hitProvince(px, py) {
+            if (!width || !height) return null;
             var geo = projection.invert([px, py]);
             if (!geo || !isFinite(geo[0]) || !isFinite(geo[1])) return null;
-            for (var i = 0; i < africaFeatures.length; i++) {
-              if (d3.geoContains(africaFeatures[i], geo)) return africaFeatures[i];
+            for (var i = 0; i < features.length; i++) {
+              if (d3.geoContains(features[i], geo)) return features[i];
             }
             return null;
           }
 
-          var pointers = {};
-          var dragId = null, dragStart = null, dragLocked = false, dragMoved = false;
-          var pinchStartDist = 0, pinchStartZoom = 1, didPinch = false;
-          function pointerIds() { return Object.keys(pointers); }
-          function pinchDist() {
-            var ids = pointerIds();
-            if (ids.length < 2) return 0;
-            var a = pointers[ids[0]], b = pointers[ids[1]];
-            return Math.hypot(a.x - b.x, a.y - b.y);
-          }
+          canvas.addEventListener("pointermove", function (e) {
+            if (e.pointerType !== "mouse") return;
+            var pt = pointInCanvas(e);
+            var hit = hitProvince(pt[0], pt[1]);
+            if (hit !== activeFeat) {
+              activeFeat = hit;
+              canvas.classList.toggle("is-hover", !!hit);
+              draw();
+            }
+            if (hit) showTip(hit, pt[0], pt[1]);
+            else hideTip();
+          });
+
+          canvas.addEventListener("pointerleave", function () {
+            if (activeFeat) {
+              activeFeat = null;
+              canvas.classList.remove("is-hover");
+              draw();
+            }
+            hideTip();
+          });
 
           canvas.addEventListener("pointerdown", function (e) {
-            if (e.pointerType === "mouse" && e.button !== 0) return;
+            if (e.pointerType === "mouse") return;
             var pt = pointInCanvas(e);
-            var dx = pt[0] - cx, dy = pt[1] - cy;
-            if (dx * dx + dy * dy > discRadius * discRadius) return;
-            pointers[e.pointerId] = { x: pt[0], y: pt[1], type: e.pointerType };
-            var ids = pointerIds();
-            if (ids.length === 1) {
-              dragId = e.pointerId;
-              dragMoved = false;
-              didPinch = false;
-              dragLocked = e.pointerType === "mouse";
-              dragStart = { x: pt[0], y: pt[1], rot: rot.slice() };
-              if (dragLocked) {
-                userInteracted = true;
-                stopAnim();
-                syncPulse();
-                try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
-              }
-            } else if (ids.length === 2) {
-              userInteracted = true;
-              stopAnim();
-              syncPulse();
-              didPinch = true;
-              dragLocked = false;
-              pinchStartDist = pinchDist();
-              pinchStartZoom = zoom;
-              hideTip();
-            }
+            var hit = hitProvince(pt[0], pt[1]);
+            activeFeat = hit;
+            draw();
+            if (hit) showTip(hit, pt[0], pt[1]);
+            else hideTip();
           });
 
-          canvas.addEventListener("pointermove", function (e) {
-            var pt = pointInCanvas(e);
-            if (pointers[e.pointerId]) {
-              pointers[e.pointerId].x = pt[0];
-              pointers[e.pointerId].y = pt[1];
-              var ids = pointerIds();
-              if (ids.length >= 2 && pinchStartDist > 0) {
-                var d = pinchDist();
-                if (d > 0) {
-                  zoom = clamp(pinchStartZoom * (d / pinchStartDist), MIN_ZOOM, MAX_ZOOM);
-                  scheduleDraw();
-                }
-                return;
-              }
-              if (ids.length === 1 && dragId === e.pointerId && dragStart) {
-                var dx = pt[0] - dragStart.x, dy = pt[1] - dragStart.y;
-                if (!dragLocked) {
-                  if (Math.hypot(dx, dy) > 8) {
-                    if (Math.abs(dx) >= Math.abs(dy) * 0.85) {
-                      dragLocked = true;
-                      userInteracted = true;
-                      stopAnim();
-                      dragStart = { x: pt[0], y: pt[1], rot: rot.slice() };
-                      try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
-                    } else {
-                      delete pointers[e.pointerId];
-                      dragId = null;
-                      dragStart = null;
-                      return;
-                    }
-                  } else {
-                    return;
-                  }
-                }
-                if (dragLocked) {
-                  dx = pt[0] - dragStart.x;
-                  dy = pt[1] - dragStart.y;
-                  if (Math.hypot(dx, dy) > 4) {
-                    dragMoved = true;
-                    canvas.classList.add("is-dragging");
-                    hideTip();
-                    if (activeFeat) activeFeat = null;
-                  }
-                  var sens = 180 / (Math.PI * Math.max(1, discRadius) * zoom);
-                  rot[0] = ((((dragStart.rot[0] + dx * sens + 180) % 360) + 360) % 360) - 180;
-                  rot[1] = clamp(dragStart.rot[1] - dy * sens, -70, 70);
-                  scheduleDraw();
-                }
-              }
-              return;
-            }
-            if (e.pointerType === "mouse") {
-              if (hitPin(pt[0], pt[1])) {
-                if (activeFeat) {
-                  activeFeat = null;
-                  scheduleDraw();
-                }
-                showPinTip(pt[0], pt[1]);
-              } else {
-                var hit = hitAfrica(pt[0], pt[1]);
-                if (hit !== activeFeat) {
-                  activeFeat = hit;
-                  scheduleDraw();
-                }
-                if (hit) showTip(hit, pt[0], pt[1]);
-                else hideTip();
-              }
-            }
-          });
-
-          function endPointer(e) {
-            var wasTracked = !!pointers[e.pointerId];
-            var wasTap = wasTracked && e.type === "pointerup" && !dragMoved && !didPinch && dragId === e.pointerId;
-            delete pointers[e.pointerId];
-            if (wasTap) {
-              var pt = pointInCanvas(e);
-              if (hitPin(pt[0], pt[1])) {
-                activeFeat = null;
-                showPinTip(pt[0], pt[1]);
-              } else {
-                var hit = hitAfrica(pt[0], pt[1]);
-                activeFeat = hit;
-                if (hit) showTip(hit, pt[0], pt[1]);
-                else hideTip();
-              }
-              scheduleDraw();
-            }
-            var ids = pointerIds();
-            if (ids.length === 0) {
-              dragId = null;
-              dragStart = null;
-              dragLocked = false;
-              dragMoved = false;
-              pinchStartDist = 0;
-              canvas.classList.remove("is-dragging");
-            } else if (ids.length === 1) {
-              var rem = pointers[ids[0]];
-              dragId = Number(ids[0]);
-              dragStart = { x: rem.x, y: rem.y, rot: rot.slice() };
-              pinchStartDist = 0;
-            }
-          }
-          canvas.addEventListener("pointerup", endPointer);
-          canvas.addEventListener("pointercancel", endPointer);
-          canvas.addEventListener("pointerleave", function (e) {
-            if (e.pointerType === "mouse" && pointerIds().length === 0) {
-              if (activeFeat) { activeFeat = null; scheduleDraw(); }
-              hideTip();
-            }
-          });
-          canvas.addEventListener("touchmove", function (e) {
-            if (e.touches && e.touches.length === 2) e.preventDefault();
-          }, { passive: false });
-          canvas.addEventListener("wheel", function (e) {
-            var pt = pointInCanvas(e);
-            var dx = pt[0] - cx, dy = pt[1] - cy;
-            if (dx * dx + dy * dy > discRadius * discRadius) return;
-            var factor = Math.exp(-e.deltaY * 0.0015);
-            var next = clamp(zoom * factor, MIN_ZOOM, MAX_ZOOM);
-            if (Math.abs(next - zoom) > 0.0005) {
-              e.preventDefault();
-              userInteracted = true;
-              stopAnim();
-              zoom = next;
-              scheduleDraw();
-            }
-          }, { passive: false });
           document.addEventListener("pointerdown", function (e) {
             if (!stage.contains(e.target) && (activeFeat || lastTipFeat)) {
               activeFeat = null;
+              canvas.classList.remove("is-hover");
               hideTip();
-              scheduleDraw();
+              draw();
             }
           });
-          if (resetBtn) {
-            resetBtn.addEventListener("click", function () {
-              userInteracted = true;
-              activeFeat = null;
-              hideTip();
-              animateTo(AFRICA_ROT, AFRICA_ZOOM, 700);
-            });
-          }
 
           resize();
           globeBox.classList.add("is-ready");
 
           if ("ResizeObserver" in window) new ResizeObserver(resize).observe(stage);
           else window.addEventListener("resize", resize);
-          new MutationObserver(scheduleDraw).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-          if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleDraw);
-
-          if (!reduced && "IntersectionObserver" in window) {
-            var pulseObs = new IntersectionObserver(function (entries) {
-              globeInView = entries.some(function (e) { return e.isIntersecting; });
-              syncPulse();
-            }, { threshold: 0 });
-            pulseObs.observe(stage);
-          } else if (!reduced) {
-            globeInView = true;
-            syncPulse();
-          }
-          document.addEventListener("visibilitychange", syncPulse);
-
-          if (!reduced && "IntersectionObserver" in window) {
-            var viewObs = new IntersectionObserver(function (entries) {
-              if (entries.some(function (e) { return e.isIntersecting; })) {
-                viewObs.disconnect();
-                if (!introPlayed && !userInteracted) {
-                  introPlayed = true;
-                  animateTo(AFRICA_ROT, AFRICA_ZOOM, 1800);
-                }
-              }
-            }, { threshold: 0.2 });
-            viewObs.observe(stage);
-          } else if (!reduced) {
-            introPlayed = true;
-            animateTo(AFRICA_ROT, AFRICA_ZOOM, 1800);
-          }
+          new MutationObserver(draw).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
         }
 
         if ("IntersectionObserver" in window) {
           var loadObs = new IntersectionObserver(function (entries) {
             if (entries.some(function (e) { return e.isIntersecting; })) {
               loadObs.disconnect();
-              startGlobe();
+              startMap();
             }
           }, { rootMargin: "400px 0px" });
           loadObs.observe(sec);
         } else {
-          startGlobe();
+          startMap();
         }
       });
     }).catch(function () {});

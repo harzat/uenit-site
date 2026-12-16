@@ -220,10 +220,10 @@ export default {
         return out({
           ok: false,
           error: service
-            ? "This service is already listed. Write to uenitniger@gmail.com to change it."
+            ? "This service is already listed. Write to contact@uenit.org to change it."
             : alumni
-              ? "An alumni profile already exists for this card. Write to uenitniger@gmail.com to change it."
-              : "A portfolio already exists for this card. Write to uenitniger@gmail.com to change it.",
+              ? "An alumni profile already exists for this card. Write to contact@uenit.org to change it."
+              : "A portfolio already exists for this card. Write to contact@uenit.org to change it.",
         }, 409);
       }
       console.log(service ? "service form:" : alumni ? "alumni form:" : "portfolio form:", e.message);

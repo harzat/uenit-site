@@ -7,7 +7,12 @@ import { preview } from "./preview.js";
 
 export default {
   async fetch(req, env) {
-    const path = new URL(req.url).pathname;
+    const url = new URL(req.url);
+    if (url.hostname === "www.uenit.org") {
+      url.hostname = "uenit.org";
+      return Response.redirect(url.toString(), 301);
+    }
+    const path = url.pathname;
     if (path === "/api/forms") return forms.fetch(req, env);
     if (path === "/api/contact") return contact(req, env);
     if (path === "/api/auth") return auth(req, env);

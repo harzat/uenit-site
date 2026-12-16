@@ -55,7 +55,7 @@ export async function contact(req, env) {
     await env.MAIL.send(new EmailMessage(from, to, buildMime(c.fields, from, to)));
   } catch (e) {
     console.log("contact form:", e.message);
-    return page("Sorry, we could not send your message. Please write to uenitniger@gmail.com.", 502);
+    return page("Sorry, we could not send your message. Please write to contact@uenit.org.", 502);
   }
   return Response.redirect(new URL("/thanks.html", req.url), 303);
 }
