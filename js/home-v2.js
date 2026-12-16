@@ -1684,7 +1684,7 @@
     }
     up.forEach(function (e) { next.appendChild(card(e, true)); });
     document.getElementById("evNone").hidden = up.length > 0;
-    if (!old.length) { var ps = document.getElementById("past"); if (ps) ps.hidden = true; }
+    var ps = document.getElementById("past"); if (ps) ps.hidden = !old.length; // the section is hidden in the HTML until past events are known
     // a mandate opened from the Archives page (?mandat=) shows all its events; otherwise the 3 latest and a link to the rest
     old.slice(0, askedMandat ? old.length : 3).forEach(function (e) { past.appendChild(card(e)); });
     if (askedMandat) { var h = document.querySelector(".page-head h1"); if (h) { h.textContent = "Activities"; h.appendChild(document.createTextNode(" " + askedMandat)); } }
