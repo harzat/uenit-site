@@ -160,7 +160,19 @@
     s.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (PICK[name] || PICK.star) + "</svg>";
     return s;
   }
-  function getJSON(u) { return fetch(u, { cache: "no-cache" }).then(function (r) { return r.json(); }); }
+  // mandate box: what belongs to one bureau (board, activities, gallery, partners, president's word) lives in
+  // data/mandats/<term>/ ; data/mandats/index.json says which term is shown; ?mandat=2025-2026 shows an older box
+  // (getJSON runs before this line on some pages, so the mandate is looked up on first use)
+  var askedMandat = (/[?&]mandat=(\d{4}-\d{4})/.exec(location.search) || [])[1], mandatP;
+  function MANDAT_OF() {
+    return mandatP || (mandatP = askedMandat ? Promise.resolve(askedMandat)
+      : fetch("data/mandats/index.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) { return d.current; }));
+  }
+  function getJSON(u) {
+    var go = function (path) { return fetch(path, { cache: "no-cache" }).then(function (r) { return r.json(); }); };
+    var box = /^data\/(publications\/publications|team\/(executive-board|council-elders|council-delegates)|gallery\/gallery|home\/(home-gallery|president|partners))\.json$/;
+    return box.test(u) ? MANDAT_OF().then(function (m) { return go(u.replace(/^data\//, "data/mandats/" + m + "/")); }) : go(u);
+  }
   function items(raw) { return Array.isArray(raw) ? raw : (raw && raw.items) || []; }
 
   // about page: milestones from data/achievements/achievements.json, oldest first
@@ -1673,7 +1685,29 @@
     up.forEach(function (e) { next.appendChild(card(e, true)); });
     document.getElementById("evNone").hidden = up.length > 0;
     if (!old.length) { var ps = document.getElementById("past"); if (ps) ps.hidden = true; }
-    old.slice(0, 3).forEach(function (e) { past.appendChild(card(e)); });
+    // a mandate opened from the Archives page (?mandat=) shows all its events; otherwise the 3 latest and a link to the rest
+    old.slice(0, askedMandat ? old.length : 3).forEach(function (e) { past.appendChild(card(e)); });
+    if (askedMandat) { var h = document.querySelector(".page-head h1"); if (h) { h.textContent = "Activities"; h.appendChild(document.createTextNode(" " + askedMandat)); } }
+    else if (old.length > 3) MANDAT_OF().then(function (m) {
+      var a = el("a", "btn ghost", "All activities of the term"); a.href = "event.html?mandat=" + encodeURIComponent(m);
+      var w = el("div", "cta"); w.appendChild(a); past.parentNode.appendChild(w);
+    });
+  }).catch(function () {});
+
+  // archives page: one row per mandate (data/mandats/index.json), newest first, with links to its team and activities
+  var mlist = document.getElementById("mandatList");
+  if (mlist) getJSON("data/mandats/index.json").then(function (d) {
+    (d.mandats || []).slice().sort(function (a, b) { return String(b.term).localeCompare(String(a.term)); }).forEach(function (m) {
+      if (!/^\d{4}-\d{4}$/.test(m.term || "")) return;
+      var row = el("article", "box mandat"), q = "?mandat=" + encodeURIComponent(m.term);
+      var t = el("h2", null, "Term"); t.appendChild(document.createTextNode(" " + m.term + " "));
+      if (m.term === d.current) t.appendChild(el("span", "mandat-now", "current"));
+      row.appendChild(t);
+      if (m.note) row.appendChild(el("p", null, m.note));
+      var c = el("div", "cta"), a1 = el("a", "btn primary", "Team"), a2 = el("a", "btn ghost", "Activities");
+      a1.href = "team.html" + q; a2.href = "event.html" + q; c.appendChild(a1); c.appendChild(a2); row.appendChild(c);
+      mlist.appendChild(row);
+    });
   }).catch(function () {});
 
 })();

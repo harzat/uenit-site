@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "id": "turkish-airlines",
+      "name": "Turkish Airlines",
+      "role": "Réductions sur les billets",
+      "logo": "",
+      "url": "",
+      "city": "",
+      "country": "",
+      "priority": 1
+    }
+  ]
+}

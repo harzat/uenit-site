@@ -1,0 +1,243 @@
+{
+  "items": [
+    {
+      "type": "event",
+      "id": "football-bursa-2026",
+      "title": "Match de football UENIT contre U.D.E.T.T.C.A",
+      "publishedAt": "2026-02-15T17:00:00+03:00",
+      "summary": "Match amical à Bursa entre l'UENIT et l'U.D.E.T.T.C.A.",
+      "images": [
+        "/img/mandats/2025-2026/2026-02-15-football-bursa.jpg"
+      ],
+      "startDate": "2026-02-15T17:00:00+03:00",
+      "timeText": "17:00",
+      "location": "Bursa",
+      "tags": [
+        "Sport"
+      ]
+    },
+    {
+      "type": "event",
+      "id": "conference-islamique-2026",
+      "title": "Conférence islamique : l'éthique du jeûneur",
+      "publishedAt": "2026-02-18T23:30:00+03:00",
+      "summary": "L'éthique du jeûneur à la lumière du Coran et de la Sunna, avec Issoufou Ibrahim Chayabou, Dr Muhammad Ahmad Rufa'i (Abu Basma) et Mahaman Nassirou.",
+      "images": [
+        "/img/mandats/2025-2026/2026-02-18-conference-islamique.jpg"
+      ],
+      "startDate": "2026-02-18T23:30:00+03:00",
+      "timeText": "23:30 (Türkiye), 21:30 (Niger)",
+      "location": "En ligne",
+      "tags": [
+        "Conférence"
+      ]
+    },
+    {
+      "type": "event",
+      "id": "aid-konya-2026",
+      "title": "Aïd UENIT 2026 à Konya",
+      "publishedAt": "2026-03-19T00:00:00+03:00",
+      "summary": "Trois jours de rencontres, d'activités, de découverte et de célébration de l'Aïd entre étudiants nigériens en Türkiye. Cotisation : 1000 TL.",
+      "images": [
+        "/img/mandats/2025-2026/2026-03-19-aid-konya.jpg",
+        "/img/mandats/2025-2026/2026-03-19-aid-konya-2.jpg"
+      ],
+      "startDate": "2026-03-19T00:00:00+03:00",
+      "timeText": "Du 19 au 21 mars",
+      "location": "Konya",
+      "tags": [
+        "Fête"
+      ]
+    },
+    {
+      "type": "event",
+      "id": "conference-entreprise-2026",
+      "title": "Bâtir à partir de zéro : créer son entreprise en Turquie",
+      "publishedAt": "2026-04-08T21:00:00+03:00",
+      "summary": "Grande conférence en ligne avec Ousmane Amadou, fondateur de Hakach Transfert. Modération : Maliki Oumarou Alio.",
+      "images": [
+        "/img/mandats/2025-2026/2026-04-08-conference-entreprise.jpg"
+      ],
+      "startDate": "2026-04-08T21:00:00+03:00",
+      "timeText": "21:00 (Türkiye), 19:00 (Niger)",
+      "location": "En ligne (Google Meet)",
+      "tags": [
+        "Conférence"
+      ]
+    },
+    {
+      "type": "event",
+      "id": "old-school-party-2026",
+      "title": "Old School Party",
+      "publishedAt": "2026-05-01T21:00:00+03:00",
+      "summary": "Soirée hip-hop, R&B, classics et afro.",
+      "images": [
+        "/img/mandats/2025-2026/2026-05-01-old-school-party.jpg"
+      ],
+      "startDate": "2026-05-01T21:00:00+03:00",
+      "timeText": "",
+      "location": "Avcılar, Istanbul",
+      "tags": [
+        "Soirée"
+      ]
+    },
+    {
+      "type": "event",
+      "id": "webinaire-linkedin-2026",
+      "title": "Webinaire : bien utiliser LinkedIn",
+      "publishedAt": "2026-05-09T18:00:00+03:00",
+      "summary": "De la découverte à l'usage stratégique de LinkedIn, avec Balkissa Ahmadou. Modération : Farida S. Abdallah.",
+      "images": [
+        "/img/mandats/2025-2026/2026-05-09-webinaire-linkedin.jpg"
+      ],
+      "startDate": "2026-05-09T18:00:00+03:00",
+      "timeText": "18:00 (GMT+3)",
+      "location": "En ligne (Google Meet)",
+      "tags": [
+        "Webinaire"
+      ]
+    },
+    {
+      "type": "event",
+      "id": "tabaski-2026",
+      "title": "Fête de Tabaski",
+      "publishedAt": "2026-05-27T12:00:00+03:00",
+      "summary": "Célébrons ensemble le partage et la solidarité. Participation : 1000 TL.",
+      "images": [
+        "/img/mandats/2025-2026/2026-05-27-tabaski.jpg"
+      ],
+      "startDate": "2026-05-27T12:00:00+03:00",
+      "timeText": "",
+      "location": "Istanbul",
+      "tags": [
+        "Fête"
+      ]
+    },
+    {
+      "type": "event",
+      "id": "sortie-sile-2026",
+      "title": "Sortie à la plage de Şile",
+      "publishedAt": "2026-08-01T09:00:00+03:00",
+      "summary": "Détente, jeux, musique et amitié. Ouvert à tous les étudiants.",
+      "images": [
+        "/img/mandats/2025-2026/2026-08-01-sortie-sile.jpg"
+      ],
+      "startDate": "2026-08-01T09:00:00+03:00",
+      "timeText": "",
+      "location": "Plage de Şile",
+      "tags": [
+        "Sortie"
+      ]
+    },
+    {
+      "type": "event",
+      "id": "fete-nationale-2026",
+      "title": "Célébration du 3 août, fête nationale du Niger",
+      "publishedAt": "2026-08-03T12:00:00+03:00",
+      "summary": "66e anniversaire de l'indépendance : cérémonie officielle, présentation du Niger, quiz, conférence-débat, plats nigériens et animations.",
+      "images": [
+        "/img/mandats/2025-2026/2026-08-03-fete-nationale.jpg"
+      ],
+      "startDate": "2026-08-03T12:00:00+03:00",
+      "timeText": "",
+      "location": "Bursa",
+      "tags": [
+        "Fête"
+      ]
+    },
+    {
+      "type": "event",
+      "id": "conference-niger-turkiye-2026",
+      "title": "Entreprendre entre le Niger et la Türkiye",
+      "publishedAt": "2026-09-02T16:00:00+03:00",
+      "summary": "Conférence avec Özgür Arslan, ambassadeur de la Türkiye au Niger. Modération : Ali Abdoulaye Sani, vice-président de l'UENIT.",
+      "images": [
+        "/img/mandats/2025-2026/2026-09-02-conference-niger-turkiye.jpg"
+      ],
+      "startDate": "2026-09-02T16:00:00+03:00",
+      "timeText": "16:00 (GMT+3)",
+      "location": "En ligne (Google Meet)",
+      "tags": [
+        "Conférence"
+      ]
+    },
+    {
+      "type": "event",
+      "id": "webinaire-leadership-2026",
+      "title": "Webinaire : devenir un leader, pas seulement un responsable",
+      "publishedAt": "2026-09-12T20:00:00+03:00",
+      "summary": "Vision, intégrité et responsabilité des jeunes, avec l'Honorable Mansour Elh Amani. Modération : Farida Salaou Mai Aya.",
+      "images": [
+        "/img/mandats/2025-2026/2026-09-12-webinaire-leadership.jpg"
+      ],
+      "startDate": "2026-09-12T20:00:00+03:00",
+      "timeText": "20:00 (GMT+3)",
+      "location": "En ligne (Google Meet)",
+      "tags": [
+        "Webinaire"
+      ]
+    },
+    {
+      "type": "event",
+      "id": "conference-sahel-2026",
+      "title": "Conférence : le Niger et les cartes géopolitiques de la région",
+      "publishedAt": "2026-11-14T21:00:00+03:00",
+      "summary": "Avec Dr Massaoud Mahamane Hamani, docteur en relations internationales. Modération : Mouhamed Dourhoumati Gado Noma.",
+      "images": [
+        "/img/mandats/2025-2026/2026-11-14-conference-sahel.jpg"
+      ],
+      "startDate": "2026-11-14T21:00:00+03:00",
+      "timeText": "21:00 (Türkiye), 19:00 (Niger)",
+      "location": "En ligne (Google Meet)",
+      "tags": [
+        "Conférence"
+      ]
+    },
+    {
+      "type": "event",
+      "id": "english-club-2026-2",
+      "title": "English Speaking Club, deuxième séance",
+      "publishedAt": "2026-11-21T21:00:00+03:00",
+      "summary": "Thème : What are your red flags? Avec Maliki Oumarou Alio et Farida Salaou Mai Aya.",
+      "images": [
+        "/img/mandats/2025-2026/2026-11-21-english-club.jpg"
+      ],
+      "startDate": "2026-11-21T21:00:00+03:00",
+      "timeText": "21:00 (GMT+3)",
+      "location": "En ligne (Google Meet)",
+      "tags": [
+        "Club"
+      ]
+    },
+    {
+      "type": "event",
+      "id": "fete-republique-2026",
+      "title": "Fête de la République, 68e anniversaire",
+      "publishedAt": "2026-12-16T12:00:00+03:00",
+      "summary": "Célébration de la proclamation de la République du Niger (18 décembre 1958).",
+      "images": [
+        "/img/mandats/2025-2026/2026-12-18-fete-republique.jpg"
+      ],
+      "startDate": "2026-12-18T12:00:00+03:00",
+      "timeText": "",
+      "location": "Istanbul",
+      "tags": [
+        "Fête"
+      ]
+    },
+    {
+      "type": "announcement",
+      "id": "partenariat-turkish-airlines",
+      "title": "Partenariat avec Turkish Airlines",
+      "publishedAt": "2026-12-16T10:00:00+03:00",
+      "summary": "Jusqu'à 7 % de réduction, 3 bagages de 23 kg en soute et 8 kg en cabine pour les réservations faites via l'UENIT.",
+      "body": "En partenariat avec l'UENIT, voyagez avec Turkish Airlines et bénéficiez de :\n\n- jusqu'à 7 % de réduction ;\n- 3 x 23 kg de bagages enregistrés ;\n- 8 kg de bagage cabine.\n\nValable uniquement pour les réservations faites via l'UENIT. Offre soumise à conditions et sous réserve de disponibilité.\n\nContact : +90 505 265 73 64, uenitniger@gmail.com",
+      "images": [
+        "/img/mandats/2025-2026/turkish-airlines.jpg"
+      ],
+      "tags": [
+        "Partenariat"
+      ]
+    }
+  ]
+}

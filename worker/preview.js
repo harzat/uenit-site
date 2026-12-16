@@ -16,7 +16,12 @@ export async function preview(req, env) {
   if (!src || !id || !(res.headers.get("Content-Type") || "").includes("text/html")) return res;
   let item;
   try {
-    const d = await (await env.ASSETS.fetch(new URL(src.file, u))).json();
+    let file = src.file;
+    if (file.startsWith("/data/publications/")) { // activities live in the current mandate box (data/mandats/index.json)
+      const m = u.searchParams.get("mandat") || (await (await env.ASSETS.fetch(new URL("/data/mandats/index.json", u))).json()).current;
+      if (/^\d{4}-\d{4}$/.test(m)) file = file.replace("/data/", `/data/mandats/${m}/`);
+    }
+    const d = await (await env.ASSETS.fetch(new URL(file, u))).json();
     item = (d[src.list] || []).find((p) => p.id === id && p.published !== false);
   } catch { return res; }
   if (!item || !item.title) return res;

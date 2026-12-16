@@ -8,6 +8,26 @@ media_folder: "img/uploads"
 public_folder: "/img/uploads"
 
 collections:
+  # --- Mandate box: each bureau has its own folder data/mandats/<term>/ (team, activities, gallery, partners, president's word).
+  # New bureau: copy data/mandats/_modele to data/mandats/2026-2027 (on GitHub), replace 2025-2026 by 2026-2027 in this file,
+  # then pick the new term below. Old terms stay readable on the Archives page.
+  - name: "mandats"
+    label: "Mandat en cours"
+    files:
+      - label: "Mandat affiché sur le site"
+        name: "mandatsIndex"
+        file: "data/mandats/index.json"
+        format: "json"
+        fields:
+          - { name: "current", label: "Mandat en cours (ex. 2025-2026)", widget: "string", pattern: ['^\\d{4}-\\d{4}$', "Format 2025-2026"] }
+          - label: "Mandats (page Archives)"
+            name: "mandats"
+            widget: "list"
+            summary: "{{fields.term}}"
+            fields:
+              - { name: "term", label: "Mandat (ex. 2025-2026)", widget: "string" }
+              - { name: "note", label: "Phrase courte (optionnel)", widget: "string", required: false }
+
   # --- Home Page ---
   - name: "home"
     label: "Home Page"
@@ -79,7 +99,7 @@ collections:
 
       - label: "Sponsors & Partners"
         name: "homePartners"
-        file: "data/home/partners.json"
+        file: "data/mandats/2025-2026/home/partners.json"
         format: "json"
         fields:
           - label: "Sponsors & Partners List"
@@ -98,7 +118,7 @@ collections:
       # FILE 3: home-gallery.json (the 3 photos highlighted in the home page gallery)
       - label: "Home Gallery (3 photos shown on the home page)"
         name: "homeGallery"
-        file: "data/home/home-gallery.json"
+        file: "data/mandats/2025-2026/home/home-gallery.json"
         format: "json"
         fields:
           - label: "Photos (3 maximum)"
@@ -167,7 +187,7 @@ collections:
       # FILE 4: president.json (the president's word on the home page; hidden while the message is empty)
       - label: "President's Word"
         name: "homePresident"
-        file: "data/home/president.json"
+        file: "data/mandats/2025-2026/home/president.json"
         format: "json"
         fields:
           - { name: "name",      label: "Name",    widget: "string" }
@@ -288,7 +308,7 @@ collections:
     files:
       - label: "Publications"
         name: "publicationsData"
-        file: "data/publications/publications.json"
+        file: "data/mandats/2025-2026/publications/publications.json"
         format: "json"
         fields:
           - label: "Publications"
@@ -497,7 +517,7 @@ collections:
     files:
       - label: "Gallery Data"
         name: "galleryData"
-        file: "data/gallery/gallery.json"
+        file: "data/mandats/2025-2026/gallery/gallery.json"
         format: "json"
         fields:
           - label: "Events"
@@ -526,7 +546,7 @@ collections:
     files:
       - label: "Executive Board"
         name: "executiveBoard"
-        file: "data/team/executive-board.json"
+        file: "data/mandats/2025-2026/team/executive-board.json"
         format: "json"
         fields:
           - { name: "title", label: "Title", widget: "string" }
@@ -546,7 +566,7 @@ collections:
               - { name: "linkedin",  label: "LinkedIn link (optional)", widget: "string", required: false }
       - label: "Council of Elders"
         name: "councilElders"
-        file: "data/team/council-elders.json"
+        file: "data/mandats/2025-2026/team/council-elders.json"
         format: "json"
         fields:
           - { name: "title", label: "Title", widget: "string" }
@@ -566,7 +586,7 @@ collections:
               - { name: "linkedin",  label: "LinkedIn link (optional)", widget: "string", required: false }
       - label: "Council of Delegates"
         name: "councilDelegates"
-        file: "data/team/council-delegates.json"
+        file: "data/mandats/2025-2026/team/council-delegates.json"
         format: "json"
         fields:
           - { name: "title", label: "Title", widget: "string" }

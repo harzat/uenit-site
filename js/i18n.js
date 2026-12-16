@@ -60,6 +60,6 @@
     }).observe(document.body, { childList: true, subtree: true });
   }
   root.lang = lang;
-  fetch("/data/i18n/" + lang + ".json?v=1").then(function (r) { return r.json(); })
+  fetch("/data/i18n/" + lang + ".json?v=2").then(function (r) { return r.json(); })
     .then(function (d) { dict = d; }).catch(function () {}).then(start);
 })();
