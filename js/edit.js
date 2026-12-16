@@ -9,7 +9,7 @@
 (function () {
   if (window.uenitEditOn) return; // loaded once per page
   window.uenitEditOn = true;
-  var REPO = "harzat/uenit-site", API = "https://api.github.com/repos/" + REPO, TOKEN_KEY = "uenit-edit-token";
+  var REPO = "uenit/uenit-site", API = "https://api.github.com/repos/" + REPO, TOKEN_KEY = "uenit-edit-token";
   var LANG = window.uenitLang || "fr", branch = "main", token = null;
   try { token = sessionStorage.getItem(TOKEN_KEY); } catch (e) {}
   var changes = []; // { refs:[{file,path}], value, el }

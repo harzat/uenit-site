@@ -1,5 +1,5 @@
 // Worker "uenit-site": serves the static site (assets) and the few dynamic routes under /api/.
-// Deployed by Workers Builds from github.com/harzat/uenit-site (branch main), command `npx wrangler deploy`.
+// Deployed by Workers Builds from github.com/uenit/uenit-site (branch main), command `npx wrangler deploy`.
 import forms from "./portfolio-form/index.js";
 import { contact } from "./contact.js";
 import { auth, callback } from "./oauth.js";

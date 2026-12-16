@@ -1,6 +1,6 @@
 // GitHub sign-in for the site admin (Decap CMS, /admin). Decap opens /api/auth in a pop-up, GitHub sends
 // the editor back to /api/callback, which hands the token to the admin page with postMessage.
-// Secrets (set by the owner): GITHUB_OAUTH_ID, GITHUB_OAUTH_SECRET (GitHub OAuth App for harzat/uenit-site,
+// Secrets (set by the owner): GITHUB_OAUTH_ID, GITHUB_OAUTH_SECRET (GitHub OAuth App for uenit/uenit-site,
 // callback URL /api/callback). Only people with write access to the repo can save.
 
 const cookie = (req) => /(?:^|;\s*)oauth_state=([\w-]+)/.exec(req.headers.get("Cookie") || "")?.[1];

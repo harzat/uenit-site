@@ -23,7 +23,7 @@
     "MAIL_FROM": "noreply@uenit.org",
     "MAIL_TO": "uenitniger@gmail.com",
     "SUPABASE_URL": "",
-    "GITHUB_REPO": "harzat/uenit-site",
+    "GITHUB_REPO": "uenit/uenit-site",
     "GITHUB_BRANCH": "main",
     "ALLOWED_ORIGINS": "https://uenit.org,https://www.uenit.org"
   }

@@ -1,7 +1,7 @@
 backend:
   # Sign in with GitHub (worker/oauth.js); repo, base_url and auth_endpoint are set in admin/index.html.
   name: github
-  repo: harzat/uenit-site
+  repo: uenit/uenit-site
   branch: main
 
 media_folder: "img/uploads"
