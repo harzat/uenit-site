@@ -1,5 +1,14 @@
 {
-  "title": "Executive Board",
-  "term": "",
-  "members": []
+  "title": "Bureau exécutif",
+  "term": "2025-2026",
+  "members": [
+    { "name": "Abdoul Rachid Habou", "role": "Président", "level": 1 },
+    { "name": "Ali Abdoulaye Sani", "role": "Vice-président", "level": 2 },
+    { "name": "Annousra Younoussa Emoud", "role": "Secrétaire général", "level": 3 },
+    { "name": "Ousmane Badaoui", "role": "Secrétaire général adjoint", "level": 3, "small": true },
+    { "name": "Maliki Oumarou Alio", "role": "Secrétaire chargé de l'information et de la communication", "level": 4 },
+    { "name": "Mouhamed Dourhoumati Gado", "role": "Secrétaire chargé des affaires académiques et sociales", "level": 4 },
+    { "name": "Nourachams Mai Sanda", "role": "Secrétaire chargé des affaires culturelles et sportives", "level": 4 },
+    { "name": "Hadiza Mamane", "role": "Secrétaire chargé de la trésorerie générale", "level": 4 }
+  ]
 }
