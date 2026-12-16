@@ -99,7 +99,7 @@ collections:
 
       - label: "Sponsors & Partners"
         name: "homePartners"
-        file: "data/mandats/2025-2026/home/partners.json"
+        file: "data/mandats/2026-2027/home/partners.json"
         format: "json"
         fields:
           - label: "Sponsors & Partners List"
@@ -118,7 +118,7 @@ collections:
       # FILE 3: home-gallery.json (the 3 photos highlighted in the home page gallery)
       - label: "Home Gallery (3 photos shown on the home page)"
         name: "homeGallery"
-        file: "data/mandats/2025-2026/home/home-gallery.json"
+        file: "data/mandats/2026-2027/home/home-gallery.json"
         format: "json"
         fields:
           - label: "Photos (3 maximum)"
@@ -187,7 +187,7 @@ collections:
       # FILE 4: president.json (the president's word on the home page; hidden while the message is empty)
       - label: "President's Word"
         name: "homePresident"
-        file: "data/mandats/2025-2026/home/president.json"
+        file: "data/mandats/2026-2027/home/president.json"
         format: "json"
         fields:
           - { name: "name",      label: "Name",    widget: "string" }
@@ -308,7 +308,7 @@ collections:
     files:
       - label: "Publications"
         name: "publicationsData"
-        file: "data/mandats/2025-2026/publications/publications.json"
+        file: "data/mandats/2026-2027/publications/publications.json"
         format: "json"
         fields:
           - label: "Publications"
@@ -517,7 +517,7 @@ collections:
     files:
       - label: "Gallery Data"
         name: "galleryData"
-        file: "data/mandats/2025-2026/gallery/gallery.json"
+        file: "data/mandats/2026-2027/gallery/gallery.json"
         format: "json"
         fields:
           - label: "Events"
@@ -546,7 +546,7 @@ collections:
     files:
       - label: "Executive Board"
         name: "executiveBoard"
-        file: "data/mandats/2025-2026/team/executive-board.json"
+        file: "data/mandats/2026-2027/team/executive-board.json"
         format: "json"
         fields:
           - { name: "title", label: "Title", widget: "string" }
@@ -566,7 +566,7 @@ collections:
               - { name: "linkedin",  label: "LinkedIn link (optional)", widget: "string", required: false }
       - label: "Council of Elders"
         name: "councilElders"
-        file: "data/mandats/2025-2026/team/council-elders.json"
+        file: "data/mandats/2026-2027/team/council-elders.json"
         format: "json"
         fields:
           - { name: "title", label: "Title", widget: "string" }
@@ -586,7 +586,7 @@ collections:
               - { name: "linkedin",  label: "LinkedIn link (optional)", widget: "string", required: false }
       - label: "Council of Delegates"
         name: "councilDelegates"
-        file: "data/mandats/2025-2026/team/council-delegates.json"
+        file: "data/mandats/2026-2027/team/council-delegates.json"
         format: "json"
         fields:
           - { name: "title", label: "Title", widget: "string" }

@@ -1322,7 +1322,7 @@
       story.slice(1).forEach(function (s) { var p = el("p", "lead ab-more", s); after.parentNode.insertBefore(p, after.nextSibling); after = p; });
     }
     var abq = document.getElementById("abQuote");
-    if (abq) { if (d.quote) abq.textContent = "\u201c" + d.quote + "\u201d"; else abq.hidden = true; }
+    if (abq) { if (d.quote) { abq.textContent = "\u201c" + d.quote + "\u201d"; abq.hidden = false; } else abq.hidden = true; }
     txt("abValuesTitle", d.valuesTitle); txt("abJourneyTitle", d.journeyTitle);
     var abImg = document.getElementById("abPhoto");
     if (abImg) { if (d.photo) abImg.src = rel(d.photo); else if (abImg.parentNode) abImg.parentNode.hidden = true; }
